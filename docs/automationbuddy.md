@@ -1,23 +1,23 @@
 # Automation Buddy
 
-Served at `/automationbuddy` from the prebuilt bundle in `public/automationbuddy/`. The lead form posts to `api/automationbuddy-lead.js`, which forwards to GoHighLevel.
+A five-question quiz at `/automationbuddy`. Visitors pick their business type, a follow-up based on it, lead volume, jobs a week and team size, then give an email and see their top 3 fixes with a link to book a call.
 
-## Source
+## Files
 
-The app is built in a separate project that is **not in this repository**, and its location is not recorded yet. Add the repo/path and the built commit here. Until then, dependency scanners cannot see the bundle's dependencies, and patches have to be made to the built files.
+- `automationbuddy/index.html`: the page entry, listed in `vite.config.js`.
+- `src/automationbuddy/`: the React page and its CSS. DM Sans is self-hosted through `@fontsource-variable/dm-sans`, so nothing loads from Google before consent.
+- `src/lib/automationbuddy.js`: the questions, the follow-up options and 3 fixes for each business type, and the calls to the relay. Edit questions and fixes here.
+- `api/automationbuddy-lead.js`: the relay to GoHighLevel.
+- `docs/automationbuddy-feature-design.html`: the feature design.
 
-## Patches applied to the built files (2026-12-05)
-
-Re-apply these after any rebuild from source, or make them in the source project:
-
-- **Fonts self-hosted.** Google Fonts links were removed from `index.html`, because they sent visitor IPs to Google before consent. `fonts/` holds Inter Variable 5.3.0 (opsz + wght) and Roboto Condensed 300 from `@fontsource`, both SIL OFL 1.1, with their licenses alongside. Only the Latin subset is included. In source, use `@fontsource-variable/inter` and `@fontsource/roboto-condensed` instead of the Google `<link>`.
-- **DOMPurify 3.4.17 → 3.5.1.** Fixes GHSA-qm7q-q8h9-jg8q and GHSA-hrxw-jjj6-2g2j. `assets/purify.es-B4f0ivBy.js` was replaced with `dompurify@3.5.1/dist/purify.es.mjs`, keeping the filename that jsPDF dynamically imports (it only needs the default export). In source, add `"overrides": {"dompurify": "^3.5.1"}`.
-- **Canonical.** Changed to `https://www.thebluedotagency.com/automationbuddy` to match the rest of the site.
+The fixes come from a fixed list per business type. The size answers are sent to GHL but don't change the fixes yet, and the page shows no hours or dollar estimates.
 
 ## Lead relay
 
-`api/automationbuddy-lead.js` rebuilds the GHL payload from a per-event allowlist and sets tags, consent text and source itself. It accepts only same-site origins (production or this deployment's own Vercel URL) and JSON bodies. If the app starts sending new fields, add them to the relay, or they are dropped. The in-memory rate limit is per instance, so production also needs a Vercel Firewall rate-limit rule on `/api/automationbuddy-lead`.
+The email step posts `event: "email"` with the answers, the 3 fixes and a random 16-character `map_id`. Clicking "Book a free call" posts `event: "click"`, `button: "book-call"`. If the relay fails, the visitor still sees their fixes, with a note that the email didn't go out.
 
-Needs `GHL_WEBHOOK_URL` (an `https://services.leadconnectorhq.com/...` or `hooks.leadconnectorhq.com` URL) in Vercel for Production and Preview.
+`api/automationbuddy-lead.js` rebuilds the GHL payload from a per-event allowlist and sets tags, consent text and source itself. Its `CONSENT_TEXT` must match `CONSENT_LABEL` in `src/lib/automationbuddy.js`. It accepts only same-site origins (production or this deployment's own Vercel URL) and JSON bodies. Any new field the page sends must be added to the relay, or it is dropped. The in-memory rate limit is per instance, so production also needs a Vercel Firewall rate-limit rule on `/api/automationbuddy-lead`.
 
-See `security-reports/cyber-security-2026-12-05-automationbuddy.md` (local, git-ignored) for the audit.
+Needs `GHL_WEBHOOK_URL` (an `https://services.leadconnectorhq.com/...` or `hooks.leadconnectorhq.com` URL) in Vercel for Production and Preview. Without it the relay returns 503 and no email is sent.
+
+Submitting the email step on a deployment with the webhook set creates a real GHL contact.

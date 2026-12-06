@@ -4,7 +4,7 @@ import reactRefresh from 'eslint-plugin-react-refresh';
 import globals from 'globals';
 
 export default [
-  {ignores: ['dist/**', 'node_modules/**', 'public/automationbuddy/**', 'security-reports/**']},
+  {ignores: ['dist/**', 'node_modules/**', 'security-reports/**']},
   js.configs.recommended,
   {
     files: ['**/*.{js,jsx,mjs}'],

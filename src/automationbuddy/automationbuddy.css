@@ -1,0 +1,342 @@
+/* Automation Buddy. Tokens match src/v3/website.css and homepage.css. */
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: #000;
+  color: #fff;
+  font:
+    400 17px/1.4 'DM Sans Variable',
+    Arial,
+    sans-serif;
+}
+
+.ab {
+  min-height: 100vh;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 20px 28px;
+}
+
+.ab-head {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ab-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  align-self: flex-start;
+  color: #fff;
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.ab-progress {
+  height: 2px;
+  background: #2a2a2a;
+}
+
+.ab-progress div {
+  height: 100%;
+  background: #00a9df;
+  transition: width 0.25s ease;
+}
+
+.ab-body {
+  flex: 1 1 auto;
+  display: flex;
+  gap: 72px;
+  margin-top: 40px;
+}
+
+.ab-rail {
+  display: none;
+}
+
+.ab-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+}
+
+.ab h1 {
+  margin: 0 0 26px;
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.ab h1:focus {
+  outline: none;
+}
+
+.ab-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ab button,
+.ab input {
+  font: inherit;
+}
+
+.ab-choice {
+  min-height: 64px;
+  padding: 14px 20px;
+  border: 2px solid #2a2a2a;
+  border-radius: 20px;
+  background: #111;
+  color: #fff;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ab-choice:hover {
+  border-color: #555;
+}
+
+.ab-choice[aria-checked='true'] {
+  background: #fff;
+  border-color: #fff;
+  color: #000;
+}
+
+.ab :focus-visible {
+  outline: 2px solid #00a9df;
+  outline-offset: 3px;
+}
+
+.ab-email {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 480px;
+}
+
+.ab-email input[type='email'] {
+  height: 54px;
+  box-sizing: border-box;
+  padding: 0 22px;
+  border: 2px solid #444;
+  border-radius: 50px;
+  background: #000;
+  color: #fff;
+  font-size: 16px;
+}
+
+.ab-email input[aria-invalid='true'] {
+  border-color: #ff8a80;
+}
+
+.ab-error {
+  margin: 0;
+  color: #ff8a80;
+  font-size: 15px;
+}
+
+.ab-consent {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.ab-consent input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  flex: none;
+  accent-color: #00a9df;
+}
+
+.ab-fine {
+  margin: 0;
+  color: #aaa;
+  font-size: 14px;
+}
+
+.ab-fine a {
+  color: #a8c8fb;
+}
+
+.ab-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+}
+
+.ab-map {
+  padding: 24px 20px;
+  border-radius: 24px;
+  background: #fff;
+  color: #000;
+}
+
+.ab-map ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+
+.ab-map li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.ab-map li::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 50%;
+  background: #00a9df;
+}
+
+.ab-note {
+  margin: 18px 0 0;
+  color: #555;
+  font-size: 15px;
+}
+
+.ab-call {
+  margin-top: 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 22px;
+  border-radius: 50px;
+  background: #000;
+  color: #fff;
+  text-decoration: none;
+}
+
+.ab-call:hover {
+  background: #314d66;
+}
+
+.ab-nav {
+  margin-top: auto;
+  padding-top: 24px;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.ab-back {
+  min-height: 52px;
+  padding: 0 20px;
+  border: 0;
+  background: transparent;
+  color: #aaa;
+  cursor: pointer;
+}
+
+.ab-back:hover {
+  color: #fff;
+}
+
+.ab-next {
+  flex: 1 1 auto;
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  min-height: 54px;
+  padding: 0 26px;
+  border: 2px solid #fff;
+  border-radius: 50px;
+  background: #fff;
+  color: #000;
+  cursor: pointer;
+}
+
+.ab-next:hover:not(:disabled) {
+  background: #a8c8fb;
+  border-color: #a8c8fb;
+}
+
+.ab-next:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+@media (min-width: 900px) {
+  .ab {
+    padding: 30px 60px 40px;
+  }
+
+  .ab-body {
+    margin-top: 56px;
+  }
+
+  .ab-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 220px;
+    flex: none;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    color: #555;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+  }
+
+  .ab-rail .now {
+    color: #fff;
+  }
+
+  .ab-rail .done {
+    color: #a8c8fb;
+  }
+
+  .ab h1 {
+    margin-bottom: 32px;
+    font-size: 56px;
+  }
+
+  .ab-choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ab-map {
+    padding: 28px 32px;
+  }
+
+  .ab-next {
+    flex: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-progress div {
+    transition: none;
+  }
+}

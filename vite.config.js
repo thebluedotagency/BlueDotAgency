@@ -16,6 +16,7 @@ export default defineConfig({
         skills: `${root}skills/index.html`,
         startupSkills: `${root}startup-skills/index.html`,
         starterKit: `${root}starter-kit/index.html`,
+        automationBuddy: `${root}automationbuddy/index.html`,
         store: `${root}store/index.html`,
         storeGuide: `${root}store/shot-guide/index.html`,
         privacyPolicy: `${root}privacy-policy/index.html`,

@@ -10,7 +10,8 @@ const ALLOWED_HOSTS = ['services.leadconnectorhq.com', 'hooks.leadconnectorhq.co
 const PRODUCTION_ORIGINS = ['https://thebluedotagency.com', 'https://www.thebluedotagency.com'];
 const CONTACT_EVENTS = ['unlock', 'email', 'tips', 'fix-email', 'delete'];
 const MAX_BYTES = 20000;
-const CONSENT_TEXT = 'Email me my map and Blue Dot updates. I can unsubscribe any time.';
+// Must match CONSENT_LABEL in src/lib/automationbuddy.js, the checkbox the visitor sees.
+const CONSENT_TEXT = 'Send me Blue Dot updates too. I can unsubscribe any time.';
 const MAP_LINK = 'https://thebluedotagency.com/automationbuddy';
 const ROUTES = ['call', 'starter'];
 const BUTTON_TAGS = {
@@ -124,6 +125,9 @@ function contactPayload(body, event) {
     route,
     summary: text(body.summary, 400),
     business_type: text(body.business_type, 80),
+    sub_type: text(body.sub_type, 80),
+    lead_volume: text(body.lead_volume, 60),
+    jobs_per_week: text(body.jobs_per_week, 60),
     revenue_range: text(body.revenue_range, 60),
     team_size: text(body.team_size, 60),
     tools: text(body.tools, 600),
