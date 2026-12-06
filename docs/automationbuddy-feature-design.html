@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Automation Buddy Feature Design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Manrope:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#f7f4ee, #0f1114);
+        --panel: light-dark(#ffffff, #181b20);
+        --ink: light-dark(#101010, #eceae4);
+        --muted: light-dark(#555754, #a4a7ab);
+        --line: light-dark(#dcd7cc, #2c3038);
+        --blue: light-dark(#2b68c9, #6c9cf0);
+        --blue-soft: light-dark(#e3ecfa, #1a2a45);
+        --leak: light-dark(#c2410c, #fb8b52);
+        --leak-soft: light-dark(#fbe9df, #3a2216);
+      }
+      :root[data-theme='light'] {
+        color-scheme: light;
+      }
+      :root[data-theme='dark'] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        scroll-padding-top: 72px;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.6 'DM Sans',
+          Arial,
+          sans-serif;
+        overflow-x: clip;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Manrope, Arial, sans-serif;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(32px, 4.6vw, 50px);
+        font-weight: 800;
+        text-wrap: balance;
+      }
+      h2 {
+        font-size: clamp(24px, 2.6vw, 30px);
+        font-weight: 800;
+        margin-bottom: 10px;
+        text-wrap: balance;
+      }
+      h3 {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+      p {
+        margin: 0 0 12px;
+        max-width: 70ch;
+      }
+      .band {
+        padding-block: clamp(28px, 4vw, 56px);
+        padding-inline: max(5vw, 16px);
+      }
+      .wrap {
+        max-width: 1240px;
+        margin: 0 auto;
+      }
+      .top {
+        background: var(--blue);
+        color: #fff;
+      }
+      .top .lede {
+        font-size: 19px;
+        max-width: 62ch;
+        margin-top: 16px;
+        opacity: 0.95;
+      }
+      .pipe {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0;
+        margin-top: 28px;
+        background: var(--panel);
+        color: var(--ink);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      .st {
+        padding: 20px 22px 22px;
+        position: relative;
+        border-right: 1px solid var(--line);
+      }
+      .st:last-child {
+        border-right: 0;
+      }
+      .st:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        right: -9px;
+        top: 30px;
+        width: 16px;
+        height: 16px;
+        background: var(--panel);
+        border-top: 1px solid var(--line);
+        border-right: 1px solid var(--line);
+        transform: rotate(45deg);
+        z-index: 1;
+      }
+      .st h3 {
+        font-size: 19px;
+      }
+      .chip {
+        display: block;
+        font-size: 14px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        background: var(--blue-soft);
+        margin-top: 6px;
+        line-height: 1.35;
+      }
+      .chip.leak {
+        background: var(--leak-soft);
+      }
+      .chip b {
+        font-weight: 700;
+      }
+      .st.out .chip {
+        background: var(--ink);
+        color: var(--bg);
+      }
+      nav.scroll {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        padding: 10px max(5vw, 16px);
+        border-bottom: 1px solid var(--line);
+        background: var(--bg);
+        white-space: nowrap;
+      }
+      nav.scroll a {
+        flex: none;
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 14px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+      }
+      nav.scroll a:hover,
+      nav.scroll a:focus-visible {
+        border-color: var(--blue);
+        color: var(--blue);
+        outline: none;
+      }
+      @media (min-width: 900px) {
+        nav.scroll {
+          position: sticky;
+          top: 0;
+          z-index: 5;
+        }
+      }
+      section {
+        border-bottom: 1px solid var(--line);
+      }
+      .two {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 28px;
+        align-items: start;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 15px;
+        margin-top: 8px;
+      }
+      th {
+        text-align: left;
+        font:
+          700 13px Manrope,
+          Arial,
+          sans-serif;
+        color: var(--muted);
+        padding: 8px 10px;
+        border-bottom: 2px solid var(--ink);
+      }
+      td {
+        padding: 10px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+      td:first-child {
+        font-weight: 700;
+      }
+      tr.grp td {
+        font:
+          800 14px Manrope,
+          Arial,
+          sans-serif;
+        color: var(--blue);
+        padding-top: 18px;
+        border-bottom: 1px solid var(--blue);
+      }
+      .ask td:nth-child(1) {
+        color: var(--leak);
+        font-weight: 500;
+        text-decoration: line-through;
+        text-decoration-thickness: 1px;
+      }
+      .ask td:nth-child(2) {
+        font-weight: 700;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 20px 22px;
+      }
+      .formula {
+        font:
+          700 clamp(17px, 2vw, 21px)/1.4 Manrope,
+          Arial,
+          sans-serif;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-left: 6px solid var(--blue);
+        border-radius: 10px;
+        padding: 16px 18px;
+        margin: 14px 0;
+      }
+      .brief dl {
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr);
+        gap: 6px 14px;
+        margin: 10px 0 0;
+        font-size: 15px;
+      }
+      .brief dt {
+        color: var(--muted);
+      }
+      .brief dd {
+        margin: 0;
+        font-weight: 500;
+      }
+      .score {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin: 12px 0 4px;
+      }
+      .score span {
+        font-size: 14px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: var(--blue-soft);
+      }
+      .score span b {
+        color: var(--blue);
+      }
+      .bar {
+        height: 10px;
+        border-radius: 5px;
+        background: var(--line);
+        margin: 4px 0 12px;
+        overflow: hidden;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        background: var(--blue);
+      }
+      .bar.leak i {
+        background: var(--leak);
+      }
+      .opp {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 2px 12px;
+        font-size: 15px;
+        margin-top: 10px;
+      }
+      .opp small {
+        grid-column: 1/-1;
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: -2px;
+      }
+      .opp em {
+        font-style: normal;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      ol.steps {
+        margin: 8px 0 0;
+        padding: 0;
+        list-style: none;
+        counter-reset: s;
+      }
+      ol.steps li {
+        counter-increment: s;
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr) auto;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+        align-items: baseline;
+      }
+      ol.steps li::before {
+        content: counter(s);
+        font:
+          800 22px Manrope,
+          Arial,
+          sans-serif;
+        color: var(--blue);
+      }
+      ol.steps .t {
+        font-size: 14px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      ul.tight {
+        margin: 6px 0 0;
+        padding-left: 20px;
+      }
+      ul.tight li {
+        margin-bottom: 6px;
+      }
+      .tag {
+        display: inline-block;
+        font-size: 13px;
+        padding: 2px 8px;
+        border-radius: 6px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .tag.now {
+        background: var(--blue-soft);
+        color: var(--blue);
+      }
+      .tag.new {
+        background: var(--leak-soft);
+        color: var(--leak);
+      }
+      .q {
+        counter-reset: q;
+        list-style: none;
+        padding: 0;
+        margin: 8px 0 0;
+      }
+      .q li {
+        counter-increment: q;
+        padding: 12px 0 12px 44px;
+        border-bottom: 1px solid var(--line);
+        position: relative;
+      }
+      .q li::before {
+        content: counter(q);
+        position: absolute;
+        left: 0;
+        top: 10px;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--blue);
+        color: #fff;
+        font:
+          800 14px/30px Manrope,
+          Arial,
+          sans-serif;
+        text-align: center;
+      }
+
+      @media (max-width: 860px) {
+        .pipe {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+        .st:nth-child(2) {
+          border-right: 0;
+        }
+        .st:nth-child(-n + 2) {
+          border-bottom: 1px solid var(--line);
+        }
+        .st:nth-child(2)::after {
+          display: none;
+        }
+        .two {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      @media (max-width: 600px) {
+        .pipe {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .st {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+        .st:last-child {
+          border-bottom: 0;
+        }
+        .st:not(:last-child)::after {
+          right: auto;
+          left: 28px;
+          top: auto;
+          bottom: -9px;
+          transform: rotate(135deg);
+          display: block;
+        }
+        table {
+          font-size: 13px;
+        }
+        th,
+        td {
+          padding: 6px 4px;
+        }
+        .stack thead {
+          display: none;
+        }
+        .stack tr {
+          display: grid;
+          padding-block: 10px;
+        }
+        .stack td {
+          display: block;
+          border: 0;
+          padding: 3px 0;
+        }
+        .stack td::before {
+          content: attr(data-l);
+          display: block;
+          font-size: 12px;
+          color: var(--muted);
+          font-weight: 500;
+        }
+        .stack tr.grp td::before {
+          display: none;
+        }
+        ol.steps li {
+          grid-template-columns: 32px minmax(0, 1fr);
+        }
+        ol.steps .t {
+          grid-column: 2;
+        }
+      }
+      .groups {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 12px;
+      }
+      .groups ul {
+        margin: 6px 0 0;
+        padding-left: 18px;
+        font-size: 15px;
+      }
+      @media (max-width: 860px) {
+        .groups {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 480px) {
+        .groups {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="band top">
+      <div class="wrap">
+        <h1>Automation Buddy feature design</h1>
+        <p class="lede">
+          Visitors describe their business. We find the automation they need. Draft, December 6, 2026. Examples use a
+          made-up plumbing company.
+        </p>
+
+        <div class="pipe" aria-label="How one answer becomes an offer">
+          <div class="st">
+            <h3>1. Their answers</h3>
+            <span class="chip">"About <b>60 new inquiries</b> a month"</span>
+            <span class="chip">"We call them back <b>next morning</b>"</span>
+          </div>
+          <div class="st">
+            <h3>2. Problems found</h3>
+            <span class="chip leak">Slow replies to leads</span>
+            <span class="chip leak">After-hours inquiries missed</span>
+          </div>
+          <div class="st">
+            <h3>3. Fixes</h3>
+            <span class="chip">Instant text reply</span>
+            <span class="chip">Missed-call text-back</span>
+          </div>
+          <div class="st out">
+            <h3>4. Results</h3>
+            <span class="chip">Visitor: automation map</span>
+            <span class="chip">Blue Dot: lead brief in GHL</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="band" id="metrics">
+        <div class="wrap">
+          <h2>Data we collect</h2>
+          <div class="groups">
+            <div class="card">
+              <h3>Business</h3>
+              <ul>
+                <li>Niche</li>
+                <li>Team size</li>
+                <li>Revenue range</li>
+                <li>Years in business</li>
+                <li>Tools</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Volume</h3>
+              <ul>
+                <li>Active clients</li>
+                <li>Inquiries per month</li>
+                <li>Jobs per week</li>
+                <li>Average job value</li>
+                <li>Repeat clients</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>Problems</h3>
+              <ul>
+                <li>Lead reply time</li>
+                <li>Missed calls</li>
+                <li>No-shows</li>
+                <li>Quote follow-up</li>
+                <li>Admin hours</li>
+                <li>Time to get paid</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>What works</h3>
+              <ul>
+                <li>Best lead source</li>
+                <li>Reviews and rating</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="asking">
+        <div class="wrap">
+          <h2>We ask about situations, not automation</h2>
+          <div class="scroll">
+            <table class="ask">
+              <thead>
+                <tr>
+                  <th>Don't ask</th>
+                  <th>Ask instead</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Do you want automated follow-up?</td>
+                  <td>A lead texts at 8pm. When do they hear back?</td>
+                </tr>
+                <tr>
+                  <td>Do you need a CRM?</td>
+                  <td>After a quote, what happens if they go quiet?</td>
+                </tr>
+                <tr>
+                  <td>Do you need review automation?</td>
+                  <td>When did you last ask a client for a review?</td>
+                </tr>
+                <tr>
+                  <td>Would reactivation help?</td>
+                  <td>How many past clients haven't heard from you this year?</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="niches">
+        <div class="wrap">
+          <h2>Niches</h2>
+          <div class="scroll">
+            <table class="stack">
+              <thead>
+                <tr>
+                  <th>Niche</th>
+                  <th>Likely fixes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Home services</td>
+                  <td>Missed-call text-back, quote follow-up, payment links</td>
+                </tr>
+                <tr>
+                  <td>Clinics and med spas</td>
+                  <td>Reminders, waitlist fill, rebooking</td>
+                </tr>
+                <tr>
+                  <td>Coaches and consultants</td>
+                  <td>Booking funnel, nurture emails, onboarding</td>
+                </tr>
+                <tr>
+                  <td>Real estate</td>
+                  <td>Instant lead reply, long-term follow-up</td>
+                </tr>
+                <tr>
+                  <td>Gyms and studios</td>
+                  <td>Trial conversion, win-back</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="engine">
+        <div class="wrap two">
+          <div>
+            <h2>Scoring</h2>
+            <div class="formula">Impact = volume × leak rate × value<br />Rank = impact × confidence ÷ effort</div>
+            <p>Thresholds and offers are placeholders.</p>
+          </div>
+          <div class="scroll">
+            <table class="stack">
+              <thead>
+                <tr>
+                  <th>Answer</th>
+                  <th>Fix</th>
+                  <th>Offer</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Slow replies, 30+ inquiries a month</td>
+                  <td>Instant lead reply</td>
+                  <td>Done-for-you build</td>
+                </tr>
+                <tr>
+                  <td>5+ missed calls a day</td>
+                  <td>Missed-call text-back</td>
+                  <td>Starter Kit</td>
+                </tr>
+                <tr>
+                  <td>1+ no-shows in 10</td>
+                  <td>Reminders</td>
+                  <td>Starter Kit</td>
+                </tr>
+                <tr>
+                  <td>Quotes not followed up</td>
+                  <td>Quote follow-up</td>
+                  <td>Done-for-you build</td>
+                </tr>
+                <tr>
+                  <td>Paid in 2+ weeks</td>
+                  <td>Payment links</td>
+                  <td>DIY prompt</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="outputs">
+        <div class="wrap two">
+          <div class="card">
+            <h3>Visitor map</h3>
+            <div class="opp"><span>1. Reply to every lead in 5 minutes</span><em>6 to 9 h/week</em></div>
+            <div class="bar"><i style="width: 90%"></i></div>
+            <div class="opp"><span>2. Text back missed calls</span><em>3 to 5 h/week</em></div>
+            <div class="bar"><i style="width: 55%"></i></div>
+            <div class="opp"><span>3. Follow up on quotes</span><em>2 to 4 h/week</em></div>
+            <div class="bar"><i style="width: 40%"></i></div>
+          </div>
+          <div class="card brief">
+            <h3>Lead brief in GHL</h3>
+            <div class="score">
+              <span>Fit <b>High</b></span
+              ><span>Urgency <b>High</b></span
+              ><span>Readiness <b>Medium</b></span>
+            </div>
+            <dl>
+              <dt>Business</dt>
+              <dd>Plumbing, 2 to 5 staff</dd>
+              <dt>Volume</dt>
+              <dd>60 inquiries a month, $400 to $800 a job</dd>
+              <dt>Problems</dt>
+              <dd>Slow replies, missed calls</dd>
+              <dt>Offer</dt>
+              <dd>Done-for-you lead reply build</dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="decisions">
+        <div class="wrap">
+          <h2>Decisions</h2>
+          <ol class="q">
+            <li>Which 3 to 5 niches first?</li>
+            <li>What offers can fixes point to?</li>
+            <li>Rules, AI or both for the diagnosis?</li>
+            <li>Email before or after the map preview?</li>
+            <li>Show hours saved, dollars or both?</li>
+            <li>What lead score sends someone to a call?</li>
+          </ol>
+          <p>The app's source code isn't in the repo, so this requires a rebuild.</p>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      {
+        for (const t of document.querySelectorAll('table.stack')) {
+          const heads = [...t.tHead.rows[0].cells].map((c) => c.textContent);
+          for (const r of t.tBodies[0].rows) {
+            [...r.cells].forEach((c, i) => {
+              c.dataset.l = heads[i] || '';
+            });
+          }
+        }
+      }
+    </script>
+  </body>
+</html>
