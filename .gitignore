@@ -3,10 +3,11 @@ dist/
 .DS_Store
 *.log
 
-# Store local data and private deployment configuration
-.store-data/
-.store-test-*/
+# Local environment and deployment configuration
 .env
 .env.*
 !.env.example
 .vercel/
+
+# Local security audit artifacts (contain build copies and local paths)
+security-reports/

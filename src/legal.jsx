@@ -1,3 +1,5 @@
+import {PrivacyChoices} from './components/PrivacyChoices.jsx';
+
 const contact = (
   <>
     <strong>Employ AI, an S corporation, doing business as The Blue Dot Agency</strong>
@@ -293,6 +295,7 @@ export function LegalPage({type}) {
           <a href="/privacy-policy">Privacy Policy</a>
           <a href="/terms-and-conditions">Terms of Service</a>
         </nav>
+        <PrivacyChoices />
       </footer>
     </div>
   );

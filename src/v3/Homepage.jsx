@@ -80,6 +80,15 @@ export function HomeNavigation() {
   );
 }
 
+// Attach the video source only when playback is wanted, so reduced-motion visitors never download it.
+function ensureSource(video) {
+  if (video.getAttribute('src')) return;
+  video.src = window.matchMedia('(max-width: 767px)').matches ? heroMedia.mobile : heroMedia.video;
+  video.defaultMuted = true;
+  video.muted = true;
+  video.load();
+}
+
 function HeroBackground() {
   const videoRef = useRef(null);
   const [playing, setPlaying] = useState(false);
@@ -88,13 +97,10 @@ function HeroBackground() {
   useEffect(() => {
     const video = videoRef.current;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    video.src = window.matchMedia('(max-width: 767px)').matches ? heroMedia.mobile : heroMedia.video;
-    video.defaultMuted = true;
-    video.muted = true;
-    video.load();
     let disposed = false;
     const attempt = () => {
       if ((motion.matches && !manualPlayback.current) || document.hidden) return;
+      ensureSource(video);
       video.defaultMuted = true;
       video.muted = true;
       video.play().catch(() => {
@@ -124,6 +130,7 @@ function HeroBackground() {
   const play = () => {
     const video = videoRef.current;
     manualPlayback.current = true;
+    ensureSource(video);
     video.muted = true;
     if (video.error) video.load();
     video.play().catch(() => setPlaying(false));

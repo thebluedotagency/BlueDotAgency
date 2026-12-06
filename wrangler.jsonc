@@ -4,6 +4,6 @@
   "main": "server/index.js",
   "assets": {
     "directory": "./dist",
-    "binding": "ASSETS"
-  }
+    "binding": "ASSETS",
+  },
 }

@@ -55,7 +55,7 @@ Name and email are required. Marketing email consent is optional. No phone or SM
 1. Check dependencies and lockfile against current advisories. Previously reported dependency findings have not been re-audited in this handoff.
 2. Inspect public assets and built output for secrets, private files, customer data or unintended source artifacts. Free assets are public by design; future paid files need access control.
 3. Verify effective production headers on Vercel. Do not assume Cloudflare Worker or public/_headers rules apply to Vercel. Evaluate CSP, frame sources, referrer behavior, HTTPS and MIME handling without breaking the native form.
-4. Review the third-party iframe, its scripts/cookies and consent behavior against the repository's third-party integration policy. The form currently loads directly on the guide page; marketing checkbox consent is separate from browser storage consent.
+4. Review the third-party iframe, its scripts/cookies and consent behavior against the repository's third-party integration policy. Since December 2026 the form loads only after the visitor clicks to open it; marketing checkbox consent is separate from browser storage consent.
 5. Review URLs and rendering of editable content, including allowed link schemes, external links, query parameters and unavailable guide IDs.
 6. With authorized account access, review GHL form spam controls, duplicate contacts, opt-outs, consent records, sender configuration and workflow enrollment. Test only approved inboxes. Local previews use the real form and create live contacts.
 7. Verify removed custom API/admin paths do not expose old functionality on the production deployment.
@@ -72,4 +72,4 @@ The owner's older local checkout contains unrelated work and was behind producti
 
 ## Documentation status
 
-This handoff supersedes the earlier pending-deployment and draft-workflow statements in docs/store-integration.md and server/store/README.md. The store is live and the workflow is published. Stan record export, customer access reconciliation and replacement of external Stan links remain separate migration tasks.
+This handoff supersedes the earlier pending-deployment and draft-workflow statements in docs/store-integration.md. (The duplicate server/store/README.md has since been removed.) The store is live and the workflow is published. Stan record export, customer access reconciliation and replacement of external Stan links remain separate migration tasks.

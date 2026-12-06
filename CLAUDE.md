@@ -1,0 +1,38 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+Project principles (minimal JS, static-first, consent-gated third parties, integration logic in `src/lib`) live in `AGENTS.md`; follow them. `MARKETING_SITE_STANDARDS.md` holds the fuller MUST/SHOULD policy applied per feature.
+
+Live site: https://www.thebluedotagency.com. Repo: `thebluedotagency/BlueDotAgency`. Production is Vercel, auto-deployed from `main`.
+
+## Commands
+
+Node >= 20, npm (lockfile committed).
+
+```bash
+npm run dev           # Vite dev server (marketing site)
+npm run dev:store     # Store preview at http://127.0.0.1:5194/store (STORE_PORT overrides)
+npm run build         # Prerenders store HTML, then vite build -> dist/
+npm run preview       # Serve dist/ locally
+npm run lint          # ESLint (react-hooks rules)
+npm run format        # Prettier check; format:write to fix
+```
+
+There is no test suite. Verify with `npm run lint`, `npm run format` and `npm run build`. Line endings are LF via `.gitattributes`.
+
+## Architecture
+
+**Multi-page Vite build.** Each route is a real static HTML file with its own title/description/canonical/OG tags, listed in `vite.config.js` `build.rollupOptions.input`. Adding a route means adding `<route>/index.html`, its `vite.config.js` entry, and (if indexable) a `public/sitemap.xml` entry. Vercel `cleanUrls` serves these; `public/404.html` handles unknown URLs; redirects live in `vercel.json`.
+
+**Three kinds of page share the build:**
+
+- **Marketing site** (`/`, `/work`, `/work/the-fold`, `/contact`, `/privacy-policy`, `/terms-and-conditions`): every HTML entry loads `src/main.jsx`, which branches on `window.location.pathname`. Legal paths render `LegalPage` (`src/legal.jsx`); everything else renders `src/v3/Website.jsx` (current "Website 3.0" design, with `Homepage.jsx`, `content.js`, own CSS). `main.jsx` also rewrites title/description/canonical/OG per path client-side, so keep those strings in sync with the static HTML heads, and keep its known-route list in sync with `Website.jsx`. `src/v3/README.md` records design sources and content constraints (e.g. no inferred metrics/ROI for The Fold case). `src/styles.css` holds only base, legal-page and consent styles.
+- **Store** (`/store`, `/store/shot-guide`): `src/store/Storefront.jsx` driven by `src/store/seed.json`. `scripts/store/prerender.mjs` SSR-renders it into `store/index.html` and `store/shot-guide/index.html` during `npm run build`, and `src/store/main.jsx` hydrates it. **Those two HTML files are generated:** edit the component, seed or prerender script instead. Any client-only state must render identically on the server to avoid hydration mismatches. The guide form is live GoHighLevel: submitting it (even locally) creates real CRM contacts. Public store assets go in `public/assets/store` (never private/paid content). See `docs/store-integration.md`.
+- **Standalone landing pages** (`/skills`, `/startup-skills`, `/starter-kit`): hand-written static HTML, noindex. Each signup button carries `data-form-url`/`data-form-title`, and `src/lib/form-reveal.js` creates the GHL iframe on click. `/live` redirects to `/skills`.
+
+**Consent and third parties.** `src/lib/consent.js` stores the choice in localStorage and injects Plausible and Clarity only after opt-in; `src/components/PrivacyChoices.jsx` is the UI (on the main site and legal pages). GHL form iframes always load only on a user click. Booking links use the LeadConnector calendar URL in `src/content/site.js`.
+
+**Security headers** are defined identically in three places: `vercel.json` (what production actually uses; Vercel ignores `_headers`), `public/_headers` and `server/index.js` (Cloudflare alternative, unused). A CSP change, such as allowing a new third-party origin, must go in all three.
+
+`security-reports/` is local audit output and is git-, lint- and prettier-ignored. `scripts/rebuild-hero-from-capcut.mjs` is one-off media tooling.

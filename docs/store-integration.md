@@ -12,7 +12,7 @@ Native form ID: qZNDLMNslVVJHbTjoqu7.
 Public URL: https://api.leadconnectorhq.com/widget/form/qZNDLMNslVVJHbTjoqu7
 Edit URL: https://app.gohighlevel.com/v2/location/7yMJ0hc4ep51Mo5uIocj/form-builder-v2/qZNDLMNslVVJHbTjoqu7
 
-The guide page embeds this form with an accessible title and direct-link fallback. Name and email are required. Marketing email consent is optional and separate. No phone or SMS collection. Success provides the fixed public guide URL. GHL form autoresponder is disabled to avoid a duplicate generic email.
+The guide page shows a button that loads this form (an iframe with an accessible title) only when clicked, plus a direct link that opens it in a new tab. Name and email are required. Marketing email consent is optional and separate. No phone or SMS collection. Success provides the fixed public guide URL. GHL form autoresponder is disabled to avoid a duplicate generic email.
 
 Dedicated workflow: Blue Dot Store | Free Shot Guide Delivery
 https://app.gohighlevel.com/v2/location/7yMJ0hc4ep51Mo5uIocj/automation/workflow/7bc35148-f6b1-43cc-8f9c-b092c9233bc9
@@ -25,8 +25,6 @@ npm run dev:store serves http://127.0.0.1:5194/store (STORE_PORT can override). 
 
 ## Verification and release
 
-Lint and production build passed for the native-form change. End-to-end email delivery and public-domain deployment remain pending. No backend secrets are required. Previously configured Supabase variables and STORE_ORIGIN are unused, and cloud resources have not been deleted.
-
-Canonical local checkout is behind current production and includes unrelated user portfolio edits. Release staging at /tmp/blue-dot-store-release-20261025 is based on verified production commit 8356d9679dd4377c2a0785853827813d71b1845c. Deploy the production-based release to preserve the live homepage.
+The store is live and the workflow is published (see docs/store-security-review.md). No backend secrets are required. Previously configured Supabase variables and STORE_ORIGIN are unused, and cloud resources have not been deleted.
 
 Old webhook code is archived outside the repository under Blue Dot HQ/Stan Store/webhook-version-archive. Earlier Supabase implementation is also archived. Neither archive is part of deployment.
