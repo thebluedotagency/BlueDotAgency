@@ -337,42 +337,11 @@ body {
     gap: 16px;
   }
 }
-.store-preview {
-  min-height: 0;
-  width: 390px;
-}
-.store-preview .store-layout {
-  display: block;
-}
-.store-preview .store-profile {
-  position: static;
-  height: auto;
-  justify-content: start;
-  padding: 40px 16px 0;
-}
-.store-preview .store-avatar {
-  width: 170px;
-  height: 170px;
-}
-.store-preview .store-profile h1 {
-  font-size: 36px;
-  font-weight: 700;
-}
-.store-preview .store-content {
-  margin-top: 48px;
-  padding: 0 16px;
-}
-.store-preview .store-grid {
-  grid-template-columns: 1fr;
-}
-.store-preview .store-skip {
-  display: none;
-}
 
-html:has(.store-page):not(:has(.admin-app)) {
+html:has(.store-page) {
   scrollbar-width: none;
 }
-html:has(.store-page):not(:has(.admin-app))::-webkit-scrollbar {
+html:has(.store-page)::-webkit-scrollbar {
   display: none;
 }
 .store-socials img {

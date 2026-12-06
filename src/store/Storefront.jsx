@@ -1,3 +1,4 @@
+import {useState} from 'react';
 import seed from './seed.json';
 import './store.css';
 
@@ -43,11 +44,11 @@ function Card({item}) {
   );
 }
 
-export function Storefront({content = seed, preview = false, detail = false, guideId = 'shot-guide'}) {
+export function Storefront({content = seed, detail = false, guideId = 'shot-guide'}) {
   const visible = content.items.filter((item) => item.visible);
   const guide = visible.find((item) => item.id === guideId);
   return (
-    <div className={`store-page${preview ? ' store-preview' : ''}`} style={{'--store-accent': content.theme.accent}}>
+    <div className="store-page" style={{'--store-accent': content.theme.accent}}>
       <a className="store-skip" href="#store-content">
         Skip to content
       </a>
@@ -101,6 +102,7 @@ export function Storefront({content = seed, preview = false, detail = false, gui
 
 function Guide({item}) {
   const formUrl = 'https://api.leadconnectorhq.com/widget/form/qZNDLMNslVVJHbTjoqu7';
+  const [showForm, setShowForm] = useState(false);
   return (
     <article className="store-detail">
       <a href="/store" className="store-back">
@@ -110,15 +112,21 @@ function Guide({item}) {
       <h2>{item.detailTitle || item.title}</h2>
       <p>{item.detailDescription || item.description}</p>
       <h3>Get My FREE Guide</h3>
-      <iframe
-        className="store-native-form"
-        src={formUrl}
-        title="Request your free phone video shot guide"
-        loading="lazy"
-        referrerPolicy="strict-origin-when-cross-origin"
-      />
+      {/* The GHL form loads only after the visitor asks for it, so the provider is not contacted on page view. */}
+      {showForm ? (
+        <iframe
+          className="store-native-form"
+          src={formUrl}
+          title="Request your free phone video shot guide"
+          referrerPolicy="strict-origin-when-cross-origin"
+        />
+      ) : (
+        <button className="store-button" type="button" onClick={() => setShowForm(true)}>
+          Show the request form
+        </button>
+      )}
       <p className="store-form-fallback">
-        Form not loading?{' '}
+        Prefer a new tab?{' '}
         <a href={formUrl} target="_blank" rel="noopener noreferrer">
           Open the guide request form
         </a>

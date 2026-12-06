@@ -37,7 +37,9 @@ if (!legalType) {
         ? 'The Fold: From development to market | Blue Dot'
         : canonicalPath === '/contact'
           ? 'Start a conversation | Blue Dot'
-          : 'Blue Dot | Commercial infrastructure for founder-led businesses';
+          : canonicalPath === '/'
+            ? 'Blue Dot | Commercial infrastructure for founder-led businesses'
+            : 'Page not found | Blue Dot';
   const description =
     canonicalPath === '/work/the-fold'
       ? 'The strategy, websites, ecommerce, email and video behind The Fold’s route to market.'
@@ -52,5 +54,11 @@ if (!legalType) {
   for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]'])
     document.querySelector(selector)?.setAttribute('content', title);
   document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonicalUrl);
+  if (!['/', '/work', '/work/the-fold', '/contact'].includes(canonicalPath)) {
+    const robots = document.createElement('meta');
+    robots.name = 'robots';
+    robots.content = 'noindex';
+    document.head.appendChild(robots);
+  }
 }
 createRoot(document.getElementById('root')).render(legalType ? <LegalPage type={legalType} /> : <Website />);

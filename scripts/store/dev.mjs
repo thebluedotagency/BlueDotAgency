@@ -13,11 +13,6 @@ http
       return;
     }
     const pathname = new URL(req.url, 'http://localhost').pathname.replace(/\/$/, '');
-    if (pathname === '/store/admin') {
-      res.writeHead(404);
-      res.end('Store content is managed in GitHub.');
-      return;
-    }
     if (['/store', '/store/shot-guide'].includes(pathname)) req.url = `${pathname}/index.html`;
     vite.middlewares(req, res, () => {
       res.writeHead(404);
