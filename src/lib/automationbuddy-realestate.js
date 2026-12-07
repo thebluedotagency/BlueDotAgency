@@ -32,7 +32,9 @@ const PAINS = {
 
 // Every pick-from-a-list question ends with Other. Iris asks what it means on the call,
 // so otherPicks() lists them in the GHL summary where she can spot them.
+// Picking Other shows an optional text box on the same screen (answers.other[key]).
 export const OTHER = 'Other';
+export const OTHER_MAX = 100;
 
 const SOLO = 'Just me';
 
@@ -85,7 +87,7 @@ export const QUESTIONS = [
     next: 'Lead sources',
     type: 'one',
     question: 'How many agents are on your team?',
-    options: [SOLO, '2 to 5', '6 to 15', '16 to 50', 'More than 50'],
+    options: [SOLO, '2 to 5', '6 to 15', '16 to 50', 'More than 50', OTHER],
   },
   {
     key: 'sources',
@@ -130,7 +132,7 @@ export const QUESTIONS = [
     next: 'Biggest leak',
     type: 'one',
     question: 'When a new lead comes in, how fast do they usually hear back?',
-    options: ['Under 5 minutes', '5 to 30 minutes', 'A few hours', 'Next day or later', 'Honestly, not sure'],
+    options: ['Under 5 minutes', '5 to 30 minutes', 'A few hours', 'Next day or later', 'Honestly, not sure', OTHER],
   },
   {
     key: 'pain',
@@ -189,7 +191,15 @@ export function otherPicks(answers) {
     const value = answers[key];
     if (type === 'many') return Array.isArray(value) && value.includes(OTHER);
     return value === OTHER;
-  }).map(({key}) => key);
+  }).map(({key}) => {
+    const typed = (answers.other?.[key] || '').trim().slice(0, OTHER_MAX);
+    return typed ? `${key} ("${typed}")` : key;
+  });
+}
+
+export function picked(question, answers) {
+  const value = answers[question.key];
+  return question.type === 'many' ? Array.isArray(value) && value.includes(OTHER) : value === OTHER;
 }
 
 export function packageFor(answers) {
@@ -208,7 +218,7 @@ function rightNow(key, answers) {
     const speed = answers.reply_speed;
     if (speed === 'Under 5 minutes')
       return 'You are already fast. This keeps it that way at 2 a.m. and on showing days.';
-    if (speed === 'Honestly, not sure')
+    if (speed === 'Honestly, not sure' || speed === OTHER)
       return 'You are not sure how fast leads hear back. This makes it under 5 minutes, every time.';
     return `You said new leads usually hear back in ${speed?.toLowerCase()}.`;
   }

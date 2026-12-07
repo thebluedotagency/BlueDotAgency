@@ -16,6 +16,8 @@ import {
   offersFor,
   packageFor,
   sendPlan,
+  OTHER_MAX,
+  picked,
 } from '../lib/automationbuddy-realestate.js';
 
 export default function RealEstateApp() {
@@ -51,6 +53,10 @@ export default function RealEstateApp() {
       const list = prev[key] || [];
       return {...prev, [key]: list.includes(value) ? list.filter((v) => v !== value) : [...list, value]};
     });
+  }
+
+  function setOther(key, value) {
+    setAnswers((prev) => ({...prev, other: {...prev.other, [key]: value}}));
   }
 
   function setNumber(key, value) {
@@ -114,6 +120,20 @@ export default function RealEstateApp() {
               isOn={(option) => (answers[question.key] || []).includes(option)}
               onPick={(option) => toggle(question.key, option)}
             />
+          )}
+
+          {question && question.type !== 'number' && picked(question, answers) && (
+            <label className="ab-field ab-other">
+              <span>What do you mean by Other? (optional)</span>
+              <input
+                key={question.key}
+                type="text"
+                maxLength={OTHER_MAX}
+                placeholder="Tell us in a few words"
+                value={answers.other?.[question.key] ?? ''}
+                onChange={(e) => setOther(question.key, e.target.value)}
+              />
+            </label>
           )}
 
           {question?.type === 'number' && (
