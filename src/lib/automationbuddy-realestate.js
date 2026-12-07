@@ -30,6 +30,10 @@ const PAINS = {
   "Agents on the team don't follow up": 'speed',
 };
 
+// Every pick-from-a-list question ends with Other. Iris asks what it means on the call,
+// so otherPicks() lists them in the GHL summary where she can spot them.
+export const OTHER = 'Other';
+
 const SOLO = 'Just me';
 
 // The money leak inputs. One per screen, all optional. Values live in answers.numbers.
@@ -74,7 +78,7 @@ export const QUESTIONS = [
     next: 'Team size',
     type: 'one',
     question: 'What do you do in real estate?',
-    options: ['Solo agent', 'Team lead', 'Broker or owner', 'Ops, ISA or admin'],
+    options: ['Solo agent', 'Team lead', 'Broker or owner', 'Ops, ISA or admin', OTHER],
   },
   {
     key: 'team_size',
@@ -96,13 +100,15 @@ export const QUESTIONS = [
       'Open houses',
       'Sign calls',
       'Sphere and referrals',
+      OTHER,
     ],
   },
   {
     key: 'crm',
     next: 'Reply speed',
-    type: 'one',
+    type: 'many',
     question: 'Where do your leads live today?',
+    hint: 'Pick all that apply.',
     options: [
       'Follow Up Boss',
       'kvCORE or BoldTrail',
@@ -110,8 +116,13 @@ export const QUESTIONS = [
       'BoomTown',
       'Sierra',
       'GoHighLevel',
-      'Spreadsheet or my phone',
-      'Something else',
+      'Excel',
+      'My phone',
+      'Notion',
+      'monday.com',
+      'Google Drive',
+      'Email only',
+      OTHER,
     ],
   },
   {
@@ -126,7 +137,7 @@ export const QUESTIONS = [
     next: 'Your leads',
     type: 'one',
     question: 'Where do you lose the most business?',
-    options: Object.keys(PAINS),
+    options: [...Object.keys(PAINS), OTHER],
   },
   ...NUMBER_FIELDS.map((field) => ({...field, type: 'number'})),
 ];
@@ -171,6 +182,14 @@ export function leakFor(answers) {
   const deals = (missed * per100) / 100;
   const monthly = Math.round(deals * commission);
   return {leads, missedOf10, per100, commission, missed, deals, monthly, yearly: monthly * 12};
+}
+
+export function otherPicks(answers) {
+  return QUESTIONS.filter(({key, type}) => {
+    const value = answers[key];
+    if (type === 'many') return Array.isArray(value) && value.includes(OTHER);
+    return value === OTHER;
+  }).map(({key}) => key);
 }
 
 export function packageFor(answers) {
@@ -249,12 +268,17 @@ export async function sendPlan({email, consent, website, mapId, answers}) {
         sub_type: answers.role,
         team_size: answers.team_size,
         lead_volume: num(answers, 'leads_per_month') === null ? '' : `${num(answers, 'leads_per_month')} a month`,
-        tools: `CRM: ${answers.crm}. Sources: ${(answers.sources || []).join(', ')}`,
+        tools: `CRM: ${(answers.crm || []).join(', ')}. Sources: ${(answers.sources || []).join(', ')}`,
         top_pains: [answers.pain],
         top_3_ideas: offers.map(({id, title, right_now}) => ({id, title, right_now})),
         estimate_1: leak ? leak.monthly : null,
         estimate_total: leak ? leak.yearly : null,
-        summary: `Package fit: ${pkg.name}. Reply speed: ${answers.reply_speed}. Numbers: ${numbers || 'none given'}`,
+        summary: [
+          otherPicks(answers).length ? `ASK ABOUT OTHER: ${otherPicks(answers).join(', ')}` : '',
+          `Package fit: ${pkg.name}. Reply speed: ${answers.reply_speed}. Numbers: ${numbers || 'none given'}`,
+        ]
+          .filter(Boolean)
+          .join('. '),
       }),
     });
     return response.ok;
