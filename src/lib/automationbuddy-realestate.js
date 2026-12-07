@@ -1,4 +1,4 @@
-// Automation Buddy, real estate edition (/automationbuddy/real-estate).
+// Automation Buddy, real estate edition (/agentify).
 // Questions, offer matching, the money leak math and the lead relay call.
 // Every dollar figure comes only from numbers the visitor types in. Never add defaults.
 import {isEmail, newMapId} from './automationbuddy.js';
@@ -35,40 +35,57 @@ const SOLO = 'Just me';
 // The money leak inputs. One per screen, all optional. Values live in answers.numbers.
 const NUMBER_HINT = 'A best guess is fine. Skip it if you do not know. We only use what you type.';
 export const NUMBER_FIELDS = [
-  {key: 'leads_per_month', question: 'How many new leads do you get a month?', placeholder: '40'},
+  {key: 'leads_per_month', next: 'Missed leads', question: 'How many new leads do you get a month?', placeholder: '40'},
   {
     key: 'missed_of_10',
+    next: 'Close rate',
     question: 'Out of 10 new leads, how many never get a real conversation?',
     placeholder: '3',
     max: 10,
   },
   {
     key: 'deals_per_100',
+    next: 'Commission',
     question: 'Out of 100 leads you do talk to, how many become a closing?',
     placeholder: '3',
     max: 100,
   },
-  {key: 'avg_commission', question: 'What is your average commission per closing?', placeholder: '9,000', prefix: '$'},
-  {key: 'database_size', question: 'About how many contacts are in your database?', placeholder: '2,500'},
-  {key: 'past_clients', question: 'About how many past clients do you have?', placeholder: '120'},
+  {
+    key: 'avg_commission',
+    next: 'Database size',
+    question: 'What is your average commission per closing?',
+    placeholder: '9,000',
+    prefix: '$',
+  },
+  {
+    key: 'database_size',
+    next: 'Past clients',
+    question: 'About how many contacts are in your database?',
+    placeholder: '2,500',
+  },
+  {key: 'past_clients', next: 'Last step', question: 'About how many past clients do you have?', placeholder: '120'},
 ].map((field) => ({...field, hint: NUMBER_HINT}));
 
 // One question per screen. type: one (pick one), many (pick any), number (typed, optional).
+// next: the 1 to 2 word button label, naming what the next screen asks.
 export const QUESTIONS = [
   {
     key: 'role',
+    next: 'Team size',
     type: 'one',
     question: 'What do you do in real estate?',
     options: ['Solo agent', 'Team lead', 'Broker or owner', 'Ops, ISA or admin'],
   },
   {
     key: 'team_size',
+    next: 'Lead sources',
     type: 'one',
     question: 'How many agents are on your team?',
     options: [SOLO, '2 to 5', '6 to 15', '16 to 50', 'More than 50'],
   },
   {
     key: 'sources',
+    next: 'Your CRM',
     type: 'many',
     question: 'Where do your leads come from?',
     hint: 'Pick all that apply.',
@@ -83,6 +100,7 @@ export const QUESTIONS = [
   },
   {
     key: 'crm',
+    next: 'Reply speed',
     type: 'one',
     question: 'Where do your leads live today?',
     options: [
@@ -98,12 +116,14 @@ export const QUESTIONS = [
   },
   {
     key: 'reply_speed',
+    next: 'Biggest leak',
     type: 'one',
     question: 'When a new lead comes in, how fast do they usually hear back?',
     options: ['Under 5 minutes', '5 to 30 minutes', 'A few hours', 'Next day or later', 'Honestly, not sure'],
   },
   {
     key: 'pain',
+    next: 'Your leads',
     type: 'one',
     question: 'Where do you lose the most business?',
     options: Object.keys(PAINS),

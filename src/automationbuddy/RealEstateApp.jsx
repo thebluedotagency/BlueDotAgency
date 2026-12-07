@@ -211,7 +211,7 @@ export default function RealEstateApp() {
                     : 'Send my plan'
                   : question?.type === 'number' && !answers.numbers?.[question.key]
                     ? 'Skip'
-                    : 'Continue'}{' '}
+                    : question?.next || 'Next'}{' '}
                 <span aria-hidden="true">&#8594;</span>
               </button>
             )}

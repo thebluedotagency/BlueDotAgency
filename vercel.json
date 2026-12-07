@@ -8,6 +8,11 @@
       "source": "/live",
       "destination": "/skills",
       "permanent": false
+    },
+    {
+      "source": "/automationbuddy/real-estate",
+      "destination": "/agentify",
+      "permanent": false
     }
   ],
   "headers": [

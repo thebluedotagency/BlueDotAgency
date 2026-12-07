@@ -22,11 +22,11 @@ Needs `GHL_WEBHOOK_URL` (an `https://services.leadconnectorhq.com/...` or `hooks
 
 Submitting the email step on a deployment with the webhook set creates a real GHL contact.
 
-## Real estate edition (/automationbuddy/real-estate)
+## Real estate edition (/agentify)
 
-Draft for Randy's review. Noindex, not linked from the site yet.
+Draft for Randy's review. Noindex, not linked from the site yet. Lives at `/agentify`. The old path `/automationbuddy/real-estate` redirects there (temporary redirect in `vercel.json`).
 
-- Files: `src/lib/automationbuddy-realestate.js` (questions, offers, leak math, relay call), `src/automationbuddy/RealEstateApp.jsx`, `src/automationbuddy/real-estate.jsx`, `automationbuddy/real-estate/index.html`.
+- Files: `src/lib/automationbuddy-realestate.js` (questions, offers, leak math, relay call), `src/automationbuddy/RealEstateApp.jsx`, `src/automationbuddy/real-estate.jsx`, `agentify/index.html`.
 - One question per screen: role, team size, lead sources (multi), CRM, reply speed, biggest leak, then 6 optional number questions (leads a month, missed out of 10, closings per 100, average commission, database size, past clients), then email, then the plan.
 - The plan orders the 3 Agentify offers (speed-to-lead, database reactivation, past-client referrals) by the visitor's biggest leak and recommends Solo Pro, Team or Brokerage by team size. No prices shown.
 - Money leak = leads a month x (missed out of 10 / 10) x (closings per 100 / 100) x average commission. Shown only when the visitor typed all four numbers, with the math on screen. No default numbers, ever.
