@@ -678,3 +678,100 @@ body {
     animation: none;
   }
 }
+
+/* Results sections (Dec 8 layout) */
+.ab-part {
+  margin-top: 34px;
+}
+.ab-part h2 {
+  margin: 0 0 12px;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.ab-part > p {
+  margin: 0;
+  color: #333;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.ab-map ol.ab-numlist {
+  counter-reset: ab-n;
+  gap: 10px;
+  font-size: 17px;
+  letter-spacing: 0;
+}
+.ab-map .ab-numlist li {
+  align-items: flex-start;
+  line-height: 1.45;
+}
+.ab-map .ab-numlist li::before {
+  counter-increment: ab-n;
+  content: counter(ab-n);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 15px;
+  font-weight: 700;
+}
+.ab-fit {
+  margin: 16px 0 0;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #f4f5f7;
+  font-size: 16px;
+}
+.ab-part .ab-call {
+  margin-top: 16px;
+}
+.ab-proof {
+  display: block;
+  margin-top: 12px;
+  overflow: hidden;
+  border: 1px solid #e4e6eb;
+  border-radius: 18px;
+  color: inherit;
+  text-decoration: none;
+}
+.ab-proof img {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  object-position: top;
+}
+.ab-proof span {
+  display: block;
+  padding: 14px 16px;
+  color: #5b6170;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.ab-proof strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #000;
+  font-size: 17px;
+}
+.ab-faq {
+  border-top: 1px solid #e4e6eb;
+  padding: 14px 0;
+}
+.ab-faq:last-child {
+  border-bottom: 1px solid #e4e6eb;
+}
+.ab-faq summary {
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ab-faq p {
+  margin: 8px 0 0;
+  color: #444;
+  font-size: 16px;
+  line-height: 1.5;
+}

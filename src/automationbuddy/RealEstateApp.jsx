@@ -4,10 +4,9 @@ import LeakAnimation from './LeakAnimation.jsx';
 import {trackBookCall} from '../lib/automationbuddy.js';
 import {
   CONSENT_LABEL,
-  EMAIL_STEP,
-  MAP_STEP,
-  QUESTIONS,
-  STEPS,
+  diagnosisFor,
+  questionsFor,
+  stepsFor,
   answered,
   isEmail,
   leakFor,
@@ -40,7 +39,11 @@ export default function RealEstateApp() {
     heading.current?.focus();
   }, [step]);
 
-  const question = QUESTIONS[step];
+  const questions = questionsFor(answers);
+  const steps = stepsFor(questions);
+  const EMAIL_STEP = questions.length;
+  const MAP_STEP = questions.length + 1;
+  const question = questions[step];
   const canContinue = question ? answered(question, answers) : true;
 
   function choose(key, value) {
@@ -90,7 +93,7 @@ export default function RealEstateApp() {
 
       <div className="ab-body">
         <ol className="ab-rail" aria-label="Progress">
-          {STEPS.map(({label, from, to}) => (
+          {steps.map(({label, from, to}) => (
             <li
               key={label}
               className={step > to ? 'done' : step >= from ? 'now' : ''}
@@ -140,7 +143,6 @@ export default function RealEstateApp() {
               <h1 ref={heading} tabIndex={-1} id="ab-question">
                 {question.question}
               </h1>
-              <p className="ab-hint">{question.hint}</p>
               <label className="ab-field">
                 <span className="ab-sr">Your answer</span>
                 <span className="ab-num">
@@ -224,13 +226,7 @@ export default function RealEstateApp() {
             )}
             {step < MAP_STEP && (
               <button type="button" className="ab-next" onClick={next} disabled={!canContinue || sending}>
-                {step === EMAIL_STEP
-                  ? sending
-                    ? 'Sending'
-                    : 'Send my plan'
-                  : question?.type === 'number' && !answers.numbers?.[question.key]
-                    ? 'Skip'
-                    : question?.next || 'Next'}{' '}
+                {step === EMAIL_STEP ? (sending ? 'Sending' : 'Send my plan') : 'Continue'}{' '}
                 <span aria-hidden="true">&#8594;</span>
               </button>
             )}
@@ -247,7 +243,6 @@ function Choices({headingRef, question, multi = false, isOn, onPick}) {
       <h1 ref={headingRef} tabIndex={-1} id="ab-question">
         {question.question}
       </h1>
-      {question.hint && <p className="ab-hint">{question.hint}</p>}
       <div className="ab-choices" role={multi ? 'group' : 'radiogroup'} aria-labelledby="ab-question">
         {question.options.map((option) => (
           <button
@@ -270,42 +265,108 @@ function Plan({headingRef, answers, sent, onBook}) {
   const offers = offersFor(answers);
   const leak = leakFor(answers);
   const pkg = packageFor(answers);
+  const familiar = diagnosisFor(answers);
   return (
     <section className="ab-map" aria-labelledby="ab-map-title">
-      <h1 id="ab-map-title" ref={headingRef} tabIndex={-1}>
-        Your top 3 fixes
+      <h1 id="ab-map-title" ref={headingRef} tabIndex={-1} className="ab-sr">
+        Your plan
       </h1>
-      <ol className="ab-fixes">
-        {offers.map((offer) => (
-          <li key={offer.id}>
-            <div>
-              <strong>{offer.title}</strong>
-              <p>{offer.right_now}</p>
-              {offer.team && <p>{offer.team}</p>}
-            </div>
-          </li>
-        ))}
-      </ol>
-
       {leak ? (
         <LeakAnimation leak={leak} />
       ) : (
         <p className="ab-note">Add your numbers on the call and we will work out your money leak together.</p>
       )}
 
-      <div className="ab-pkg">
-        <p className="ab-leak-label">Best fit</p>
-        <p>
-          <strong>{pkg.name}.</strong> {pkg.line}
+      {familiar.length > 0 && (
+        <div className="ab-part">
+          <h2>Does This Sound Familiar?</h2>
+          <ol className="ab-numlist">
+            {familiar.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ol>
+        </div>
+      )}
+
+      <div className="ab-part">
+        <h2>What to Fix First</h2>
+        <ol className="ab-fixes">
+          {offers.map((offer) => (
+            <li key={offer.key}>
+              <div>
+                <strong>{offer.title}</strong>
+                <p>{offer.right_now}</p>
+                {offer.team && <p>{offer.team}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p className="ab-fit">
+          <strong>Best fit: {pkg.name}.</strong> {pkg.line}
         </p>
       </div>
 
-      {sent === false && (
-        <p className="ab-note">We couldn't email your plan. Book a call and we'll walk you through it.</p>
-      )}
-      <a className="ab-call" href={bookingUrl} target="_blank" rel="noopener" onClick={onBook}>
-        Book a free call <span aria-hidden="true">&#8594;</span>
-      </a>
+      <div className="ab-part">
+        <h2>Book Your Free Call</h2>
+        <p>We'll walk through your numbers and give you a delivery date we stand behind.</p>
+        {sent === false && (
+          <p className="ab-note">We couldn't email your plan. Book a call and we'll walk you through it.</p>
+        )}
+        <a className="ab-call" href={bookingUrl} target="_blank" rel="noopener" onClick={onBook}>
+          Book a free call <span aria-hidden="true">&#8594;</span>
+        </a>
+      </div>
+
+      <div className="ab-part">
+        <h2>Work We've Built</h2>
+        <a className="ab-proof" href="/work/the-fold">
+          <img src="/assets/blue-dot/fold-site.jpg" alt="The Fold product website" loading="lazy" />
+          <span>
+            <strong>The Fold, Canary MedTech</strong>
+            Eric brought us in after 4 years of product work. We launched The Fold on Shopify with Klaviyo email and
+            CRM, and filmed his video sales letters.
+          </span>
+        </a>
+        <a className="ab-proof" href="/work/the-fold">
+          <img src="/assets/blue-dot/eric-site.jpg" alt="Eric L. Harris's founder website" loading="lazy" />
+          <span>
+            <strong>Eric L. Harris, founder site</strong>
+            Built to support his conversations about raising capital.
+          </span>
+        </a>
+      </div>
+
+      <div className="ab-part">
+        <h2>How We Install It</h2>
+        <ol className="ab-numlist">
+          <li>Free call. We go over your numbers and pick what to fix first.</li>
+          <li>You give us access to the accounts in your plan, and we start texting approval.</li>
+          <li>We build it inside your own accounts.</li>
+          <li>It goes live on a delivery date we stand behind.</li>
+        </ol>
+      </div>
+
+      <div className="ab-part">
+        <h2>Questions</h2>
+        <details className="ab-faq">
+          <summary>What do you need from us?</summary>
+          <p>
+            Access to the accounts in your plan, like your CRM and lead sources, and one person who can answer
+            questions.
+          </p>
+        </details>
+        <details className="ab-faq">
+          <summary>How does texting approval work?</summary>
+          <p>
+            Business texting in the US needs carrier approval (called A2P 10DLC). We set it up with you. It can take a
+            few weeks, and our delivery dates start once it's approved.
+          </p>
+        </details>
+        <details className="ab-faq">
+          <summary>Who owns the data?</summary>
+          <p>Your contacts stay in your own accounts.</p>
+        </details>
+      </div>
     </section>
   );
 }
