@@ -251,6 +251,18 @@ export function packageFor(answers) {
   return {id: 'team', name: 'Team', line: 'All 3 fixes for your whole team.'};
 }
 
+// Reply speed answers read as phrases inside sentences ("hear back in the next day or later").
+function speedPhrase(speed) {
+  return speed === 'Next day or later' ? 'the next day or later' : String(speed).toLowerCase();
+}
+
+// "When do you find out" answers as a full clause.
+const FIND_OUT_CLAUSE = {
+  'At our weekly meeting': 'you find out about dropped leads at your weekly meeting',
+  'At the end of the month': 'you find out about dropped leads at the end of the month',
+  'Usually never': 'you usually never find out about dropped leads',
+};
+
 // "Does This Sound Familiar?": short lines built only from their answers.
 export function diagnosisFor(answers) {
   const path = pathFor(answers);
@@ -278,7 +290,7 @@ export function diagnosisFor(answers) {
     lines.push(
       speed === 'Honestly, not sure'
         ? "You're not sure how fast new leads hear back."
-        : `New leads usually hear back in ${speed.toLowerCase()}.`,
+        : `New leads usually hear back in ${speedPhrase(speed)}.`,
     );
   }
   if (answers.pain && answers.pain !== OTHER) lines.push(`${answers.pain}.`);
@@ -294,7 +306,7 @@ function rightNow(key, answers) {
       return 'You are already fast. This keeps it that way at 2 a.m. and on showing days.';
     if (speed === 'Honestly, not sure' || speed === OTHER)
       return 'You are not sure how fast leads hear back. This makes it under 5 minutes, every time.';
-    return `You said new leads usually hear back in ${speed?.toLowerCase()}.`;
+    return `You said new leads usually hear back in ${speedPhrase(speed)}.`;
   }
   if (key === 'reactivation') {
     return db !== null
@@ -316,15 +328,15 @@ export function whyFirst(answers) {
   const key = PAINS[first];
   if (key === 'reactivation' && db !== null) said.push(`you have about ${fmt(db)} contacts`);
   if (key === 'speed' && speed && !['Under 5 minutes', 'Honestly, not sure', OTHER].includes(speed)) {
-    said.push(`leads usually hear back in ${speed.toLowerCase()}`);
+    said.push(`leads usually hear back in ${speedPhrase(speed)}`);
   }
-  if (key === 'speed' && answers.find_out && !['Right away', OTHER].includes(answers.find_out)) {
-    said.push(`you find out about dropped leads ${answers.find_out.toLowerCase()}`);
+  if (key === 'speed' && FIND_OUT_CLAUSE[answers.find_out]) {
+    said.push(FIND_OUT_CLAUSE[answers.find_out]);
   }
   if (key === 'referral' && num(answers, 'past_clients') !== null) {
     said.push(`you have about ${fmt(num(answers, 'past_clients'))} past clients`);
   }
-  return `We put this first because you said ${said.join(' and ')}.`;
+  return `We put this first because you said ${said.length > 2 ? `${said.slice(0, -1).join(', ')} and ${said[said.length - 1]}` : said.join(' and ')}.`;
 }
 
 // The second door for visitors not ready to book. Swap for the Agentify starter kit when it exists.
