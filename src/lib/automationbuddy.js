@@ -4,7 +4,7 @@
 export const NICHES = {
   'Home services': {
     question: 'What kind of home services?',
-    options: ['Plumbing', 'HVAC', 'Electrical', 'Cleaning', 'Landscaping'],
+    options: ['Plumbing', 'HVAC', 'Electrical', 'Cleaning', 'Landscaping', 'Other'],
     fixes: [
       {id: 'missed-call-text-back', title: 'Text back missed calls'},
       {id: 'quote-follow-up', title: 'Follow up on quotes'},
@@ -13,7 +13,7 @@ export const NICHES = {
   },
   'Clinic or med spa': {
     question: 'What kind of clinic?',
-    options: ['Med spa', 'Dental', 'Chiropractic', 'Physical therapy', 'Dermatology'],
+    options: ['Med spa', 'Dental', 'Chiropractic', 'Physical therapy', 'Dermatology', 'Other'],
     fixes: [
       {id: 'appointment-reminders', title: 'Send appointment reminders'},
       {id: 'waitlist-fill', title: 'Fill cancellations from a waitlist'},
@@ -22,7 +22,7 @@ export const NICHES = {
   },
   'Coach or consultant': {
     question: 'What kind of coaching or consulting?',
-    options: ['Business coach', 'Life coach', 'Fitness coach', 'Marketing consultant', 'Financial adviser'],
+    options: ['Business coach', 'Life coach', 'Fitness coach', 'Marketing consultant', 'Financial adviser', 'Other'],
     fixes: [
       {id: 'booking-funnel', title: 'Let leads book a call on their own'},
       {id: 'nurture-emails', title: 'Send a nurture email series'},
@@ -31,7 +31,7 @@ export const NICHES = {
   },
   'Real estate': {
     question: 'Which part of real estate?',
-    options: ['Residential agent', 'Team or brokerage', 'Property management', 'Mortgage broker'],
+    options: ['Residential agent', 'Team or brokerage', 'Property management', 'Mortgage broker', 'Other'],
     fixes: [
       {id: 'instant-lead-reply', title: 'Reply to new leads in 5 minutes'},
       {id: 'long-term-follow-up', title: 'Follow up for months, not days'},
@@ -40,7 +40,7 @@ export const NICHES = {
   },
   'Gym or studio': {
     question: 'What kind of gym or studio?',
-    options: ['Gym', 'Yoga or pilates', 'Martial arts', 'Dance', 'CrossFit'],
+    options: ['Gym', 'Yoga or pilates', 'Martial arts', 'Dance', 'CrossFit', 'Other'],
     fixes: [
       {id: 'trial-conversion', title: 'Turn trials into memberships'},
       {id: 'win-back', title: 'Win back members who stopped coming'},
