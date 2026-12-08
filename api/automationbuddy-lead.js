@@ -13,6 +13,8 @@ const MAX_BYTES = 20000;
 // Must match CONSENT_LABEL in src/lib/automationbuddy.js, the checkbox the visitor sees.
 const CONSENT_TEXT = 'Send me Blue Dot updates too. I can unsubscribe any time.';
 const MAP_LINK = 'https://thebluedotagency.com/automationbuddy';
+// Real estate leads come from /agentify, so their link goes back there.
+const AGENTIFY_LINK = 'https://thebluedotagency.com/agentify';
 const ROUTES = ['call', 'starter'];
 const BUTTON_TAGS = {
   start: 'clicked-start',
@@ -120,7 +122,7 @@ function contactPayload(body, event) {
     consent: body.consent === true,
     consent_text: CONSENT_TEXT,
     map_id: mapId,
-    map_link: MAP_LINK,
+    map_link: body.business_type === 'Real estate' ? AGENTIFY_LINK : MAP_LINK,
     idempotency_key: `${mapId}:${event}`,
     route,
     summary: text(body.summary, 400),
@@ -184,8 +186,13 @@ function cleanMapId(value) {
   return typeof value === 'string' && /^[0-9a-f]{16}$/.test(value) ? value : null;
 }
 
+// Visitor text lands in GHL emails and contact exports. Drop angle brackets so it
+// can't become HTML, and neutralize a leading = + - @ so a spreadsheet won't run it
+// as a formula.
 function text(value, max) {
-  return typeof value === 'string' ? value.trim().slice(0, max) : '';
+  if (typeof value !== 'string') return '';
+  const clean = value.replace(/[<>]/g, '').trim().slice(0, max);
+  return /^[=+\-@]/.test(clean) ? `'${clean}` : clean;
 }
 
 function number(value) {
