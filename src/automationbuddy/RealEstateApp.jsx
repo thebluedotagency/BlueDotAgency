@@ -276,6 +276,13 @@ function Choices({headingRef, question, multi = false, isOn, onPick}) {
 
 function Plan({headingRef, answers, sent, onBook, onRetake}) {
   const [calendar, setCalendar] = useState(false);
+  const bookRef = useRef(null);
+  // Both Pick a time buttons open the one calendar in the booking section and scroll to it.
+  function openCalendar() {
+    if (!calendar) onBook();
+    setCalendar(true);
+    bookRef.current?.scrollIntoView({behavior: 'smooth', block: 'start'});
+  }
   const why = whyFirst(answers);
   const offers = offersFor(answers);
   const leak = leakFor(answers);
@@ -322,7 +329,7 @@ function Plan({headingRef, answers, sent, onBook, onRetake}) {
         </p>
       </div>
 
-      <div className="ab-part">
+      <div className="ab-part" ref={bookRef}>
         <h2>Book Your Free Call</h2>
         <p>We'll walk through your numbers and give you a delivery date we stand behind.</p>
         {sent === false && (
@@ -336,14 +343,7 @@ function Plan({headingRef, answers, sent, onBook, onRetake}) {
             </a>
           </>
         ) : (
-          <button
-            type="button"
-            className="ab-call"
-            onClick={() => {
-              onBook();
-              setCalendar(true);
-            }}
-          >
+          <button type="button" className="ab-call" onClick={openCalendar}>
             Pick a time <span aria-hidden="true">&#8594;</span>
           </button>
         )}
@@ -406,6 +406,13 @@ function Plan({headingRef, answers, sent, onBook, onRetake}) {
           <summary>Who owns the data?</summary>
           <p>Your contacts stay in your own accounts.</p>
         </details>
+      </div>
+
+      <div className="ab-part ab-last">
+        <h2>Ready When You Are</h2>
+        <button type="button" className="ab-call" onClick={openCalendar}>
+          Pick a time <span aria-hidden="true">&#8594;</span>
+        </button>
       </div>
 
       <button type="button" className="ab-retake" onClick={onRetake}>
