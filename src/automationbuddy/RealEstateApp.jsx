@@ -1,5 +1,6 @@
 import {useEffect, useRef, useState} from 'react';
 import {bookingUrl} from '../content/site.js';
+import LeakAnimation from './LeakAnimation.jsx';
 import {trackBookCall} from '../lib/automationbuddy.js';
 import {
   CONSENT_LABEL,
@@ -8,10 +9,8 @@ import {
   QUESTIONS,
   STEPS,
   answered,
-  fmt,
   isEmail,
   leakFor,
-  money,
   newMapId,
   offersFor,
   packageFor,
@@ -289,26 +288,7 @@ function Plan({headingRef, answers, sent, onBook}) {
       </ol>
 
       {leak ? (
-        <div className="ab-leak">
-          <p className="ab-leak-label">Your money leak, from your numbers</p>
-          <p className="ab-leak-big">
-            {money(leak.monthly)} a month <span>({money(leak.yearly)} a year)</span>
-          </p>
-          <ul className="ab-math">
-            <li>
-              {fmt(leak.leads)} leads a month, {fmt(leak.missedOf10)} in 10 missed = {short(leak.missed)} missed leads
-            </li>
-            <li>
-              {short(leak.missed)} missed x {fmt(leak.per100)} closings per 100 = {short(leak.deals)} closings
-            </li>
-            <li>
-              {short(leak.deals)} closings x {money(leak.commission)} = {money(leak.monthly)} a month
-            </li>
-          </ul>
-          <p className="ab-fine">
-            This assumes missed leads would close like the ones you reach. It is your math, not a promise.
-          </p>
-        </div>
+        <LeakAnimation leak={leak} />
       ) : (
         <p className="ab-note">Add your numbers on the call and we will work out your money leak together.</p>
       )}
@@ -328,9 +308,4 @@ function Plan({headingRef, answers, sent, onBook}) {
       </a>
     </section>
   );
-}
-
-// 18 not 18.0, 0.72 stays 0.72.
-function short(value) {
-  return String(Math.round(value * 100) / 100);
 }
