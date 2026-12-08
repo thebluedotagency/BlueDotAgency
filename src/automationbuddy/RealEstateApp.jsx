@@ -15,7 +15,9 @@ import {
   packageFor,
   sendPlan,
   OTHER_MAX,
+  NOT_READY,
   picked,
+  whyFirst,
 } from '../lib/automationbuddy-realestate.js';
 
 export default function RealEstateApp() {
@@ -215,7 +217,18 @@ export default function RealEstateApp() {
           )}
 
           {step === MAP_STEP && (
-            <Plan headingRef={heading} answers={answers} sent={sent} onBook={() => trackBookCall({email, mapId})} />
+            <Plan
+              headingRef={heading}
+              answers={answers}
+              sent={sent}
+              onBook={() => trackBookCall({email, mapId})}
+              onRetake={() => {
+                setAnswers({});
+                setSent(null);
+                setStep(0);
+                window.scrollTo(0, 0);
+              }}
+            />
           )}
 
           <div className="ab-nav">
@@ -261,7 +274,9 @@ function Choices({headingRef, question, multi = false, isOn, onPick}) {
   );
 }
 
-function Plan({headingRef, answers, sent, onBook}) {
+function Plan({headingRef, answers, sent, onBook, onRetake}) {
+  const [calendar, setCalendar] = useState(false);
+  const why = whyFirst(answers);
   const offers = offersFor(answers);
   const leak = leakFor(answers);
   const pkg = packageFor(answers);
@@ -291,10 +306,11 @@ function Plan({headingRef, answers, sent, onBook}) {
       <div className="ab-part">
         <h2>What to Fix First</h2>
         <ol className="ab-fixes">
-          {offers.map((offer) => (
+          {offers.map((offer, i) => (
             <li key={offer.key}>
               <div>
                 <strong>{offer.title}</strong>
+                {i === 0 && why && <p className="ab-why">{why}</p>}
                 <p>{offer.right_now}</p>
                 {offer.team && <p>{offer.team}</p>}
               </div>
@@ -312,8 +328,32 @@ function Plan({headingRef, answers, sent, onBook}) {
         {sent === false && (
           <p className="ab-note">We couldn't email your plan. Book a call and we'll walk you through it.</p>
         )}
-        <a className="ab-call" href={bookingUrl} target="_blank" rel="noopener" onClick={onBook}>
-          Book a free call <span aria-hidden="true">&#8594;</span>
+        {calendar ? (
+          <>
+            <iframe className="ab-cal" src={bookingUrl} title="Book a free call" loading="lazy" />
+            <a className="ab-cal-alt" href={bookingUrl} target="_blank" rel="noopener">
+              Calendar not loading? Open it in a new tab.
+            </a>
+          </>
+        ) : (
+          <button
+            type="button"
+            className="ab-call"
+            onClick={() => {
+              onBook();
+              setCalendar(true);
+            }}
+          >
+            Pick a time <span aria-hidden="true">&#8594;</span>
+          </button>
+        )}
+      </div>
+
+      <div className="ab-part">
+        <h2>{NOT_READY.title}</h2>
+        <p>{NOT_READY.line}</p>
+        <a className="ab-call ab-call-quiet" href={NOT_READY.href} target="_blank" rel="noopener">
+          {NOT_READY.label} <span aria-hidden="true">&#8594;</span>
         </a>
       </div>
 
@@ -367,6 +407,10 @@ function Plan({headingRef, answers, sent, onBook}) {
           <p>Your contacts stay in your own accounts.</p>
         </details>
       </div>
+
+      <button type="button" className="ab-retake" onClick={onRetake}>
+        Picked the wrong answer? Start over
+      </button>
     </section>
   );
 }

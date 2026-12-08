@@ -306,6 +306,35 @@ function rightNow(key, answers) {
     : 'Past clients already trust you. They just need a reason to think of you.';
 }
 
+// "Why this is first": names the answers that put the first fix on top. Only their own answers.
+export function whyFirst(answers) {
+  const first = PAINS[answers.pain] ? answers.pain : null;
+  if (!first) return '';
+  const said = [`"${first[0].toLowerCase()}${first.slice(1)}"`];
+  const db = num(answers, 'database_size');
+  const speed = answers.reply_speed;
+  const key = PAINS[first];
+  if (key === 'reactivation' && db !== null) said.push(`you have about ${fmt(db)} contacts`);
+  if (key === 'speed' && speed && !['Under 5 minutes', 'Honestly, not sure', OTHER].includes(speed)) {
+    said.push(`leads usually hear back in ${speed.toLowerCase()}`);
+  }
+  if (key === 'speed' && answers.find_out && !['Right away', OTHER].includes(answers.find_out)) {
+    said.push(`you find out about dropped leads ${answers.find_out.toLowerCase()}`);
+  }
+  if (key === 'referral' && num(answers, 'past_clients') !== null) {
+    said.push(`you have about ${fmt(num(answers, 'past_clients'))} past clients`);
+  }
+  return `We put this first because you said ${said.join(' and ')}.`;
+}
+
+// The second door for visitors not ready to book. Swap for the Agentify starter kit when it exists.
+export const NOT_READY = {
+  title: 'Not Ready for a Call?',
+  line: "We're building this on our own business first. Follow along and steal what works.",
+  label: 'Watch us build it on Instagram',
+  href: 'https://www.instagram.com/irisdtsui/',
+};
+
 export function offersFor(answers) {
   const first = PAINS[answers.pain] ?? 'speed';
   const order = [first, ...['speed', 'reactivation', 'referral'].filter((k) => k !== first)];
