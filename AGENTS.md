@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This is a React + Vite website for The Blue Dot Agency — a client-rendered, static-first marketing site (no backend framework, no ecommerce). It builds to static assets and deploys to a static host (Cloudflare Pages/Netlify/Vercel) plus a small Cloudflare Worker for routing and security headers.
+This is a React + Vite website for The Blue Dot Agency — a client-rendered, static-first marketing site (no backend framework, no ecommerce). It builds to static assets and deploys to Vercel, which also sets the security headers (`vercel.json`) and runs one small function (`api/automationbuddy-lead.js`).
 
 The goal is to build fast, conversion-focused, content-first pages with minimal shipped JavaScript.
 
@@ -32,8 +32,8 @@ The goal is to build fast, conversion-focused, content-first pages with minimal 
 
 - `/src` → entry points (`main.jsx`, `legal.jsx`, `styles.css`), the current site in `/src/site`, the store in `/src/store`
 - `/src/lib` → shared helpers and third-party integration wrappers (create as needed)
-- `/public` → static assets — images, video, `robots.txt`, `sitemap.xml`, `_headers`
-- `/server` → Worker handler for asset routing and security headers
+- `/public` → static assets — images, video, `robots.txt`, `sitemap.xml`
+- `/api` → Vercel functions (the Automation Buddy lead relay)
 - `/scripts` → one-off build/media tooling, not part of the shipped app bundle
 
 ## Performance Guidelines

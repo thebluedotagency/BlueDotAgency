@@ -24,7 +24,7 @@ export default function LeakAnimation({leak}) {
   const [caption, setCaption] = useState(null);
   const [shown, setShown] = useState(0);
 
-  const dotCount = Math.max(1, Math.min(MAX_DOTS, Math.round(leak.leads)));
+  const dotCount = Math.min(MAX_DOTS, Math.round(leak.leads));
   const leakCount = Math.round((dotCount * leak.missedOf10) / 10);
   const coinCount = Math.min(MAX_COINS, Math.max(leak.deals > 0 ? 1 : 0, Math.ceil(leak.deals)));
   const partial = leak.deals < MAX_COINS && leak.deals % 1 > 0.05;
@@ -84,7 +84,7 @@ export default function LeakAnimation({leak}) {
     }
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce || !dots[0].animate) {
+    if (reduce || !bucket.animate) {
       leaking.forEach((d) => d.remove());
       settle(keep, false);
       setCaption('drain');

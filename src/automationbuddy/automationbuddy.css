@@ -109,7 +109,8 @@ body {
   border-color: #555;
 }
 
-.ab-choice[aria-checked='true'] {
+.ab-choice[aria-checked='true'],
+.ab-choice[aria-pressed='true'] {
   background: #fff;
   border-color: #fff;
   color: #000;
@@ -256,8 +257,13 @@ body {
   cursor: pointer;
 }
 
-.ab-back:hover {
+.ab-back:hover:not(:disabled) {
   color: #fff;
+}
+
+.ab-back:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }
 
 .ab-next {
@@ -341,19 +347,7 @@ body {
   }
 }
 
-/* Real estate edition: hints, number fields, plan details. */
-.ab-hint {
-  margin: -8px 0 18px;
-  color: #aaa;
-  font-size: 16px;
-}
-
-.ab-fields {
-  display: grid;
-  gap: 14px;
-  max-width: 560px;
-}
-
+/* Real estate edition: number fields and plan details. */
 .ab-field {
   display: flex;
   flex-direction: column;
@@ -388,62 +382,8 @@ body {
   letter-spacing: 0;
 }
 
-.ab-leak,
-.ab-pkg {
-  margin-top: 22px;
-  padding-top: 18px;
-  border-top: 1px solid #ddd;
-}
-
-.ab-leak-label {
-  margin: 0 0 6px;
-  color: #555;
-  font-size: 14px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.ab-leak-big {
-  margin: 0;
-  font-size: 30px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-}
-
-.ab-leak-big span {
-  font-size: 18px;
-  font-weight: 400;
-  color: #555;
-}
-
-.ab-map .ab-math {
-  display: block;
-  margin: 10px 0 0;
-  padding-left: 18px;
-  color: #333;
-  font-size: 15px;
-}
-
-.ab-pkg p:last-child {
-  margin: 0;
-}
-
 .ab-map .ab-fine {
   color: #555;
-}
-
-.ab-map .ab-math li {
-  display: list-item;
-  font-size: 15px;
-  letter-spacing: 0;
-}
-
-.ab-map .ab-math li::before {
-  content: none;
-}
-
-.ab-leak-big span {
-  display: block;
 }
 
 .ab-sr {

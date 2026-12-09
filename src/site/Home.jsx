@@ -322,7 +322,7 @@ function Faq() {
   );
 }
 
-export function ClosingCta() {
+function ClosingCta() {
   return (
     <section className="bd-cta bd-wrap" aria-labelledby="cta-title">
       <Mark size={30} />

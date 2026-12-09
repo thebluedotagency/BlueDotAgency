@@ -6,6 +6,13 @@
 // are dropped, and tags, consent text, source and links are set here, never
 // taken from the request. That keeps callers from applying arbitrary GHL tags
 // (which can trigger unrelated workflows) or inventing consent wording.
+import {FIX_TITLES} from '../src/lib/automationbuddy.js';
+import {OFFER_TITLES} from '../src/lib/automationbuddy-realestate.js';
+
+// Idea ids and titles the two quiz pages can send. Anything else is dropped, so a
+// forged request can't choose the headline text GHL puts in the visitor's email.
+const IDEA_TITLES = {...FIX_TITLES, ...OFFER_TITLES};
+
 const ALLOWED_HOSTS = ['services.leadconnectorhq.com', 'hooks.leadconnectorhq.com'];
 const PRODUCTION_ORIGINS = ['https://thebluedotagency.com', 'https://www.thebluedotagency.com'];
 const MAX_BYTES = 20000;
@@ -135,13 +142,15 @@ function contactPayload(body, event) {
     tools: text(body.tools, 600),
     busywork_picks: pains(body.busywork_picks),
     top_pains: pains(body.top_pains),
-    top_3_ideas: list(body.top_3_ideas, 3).map((idea) => ({
-      id: text(idea?.id, 60),
-      title: text(idea?.title, 120),
-      right_now: text(idea?.right_now, 300),
-      result_line: text(idea?.result_line, 300),
-      hours: number(idea?.hours),
-    })),
+    top_3_ideas: list(body.top_3_ideas, 3)
+      .filter((idea) => typeof idea?.id === 'string' && Object.hasOwn(IDEA_TITLES, idea.id))
+      .map((idea) => ({
+        id: idea.id,
+        title: IDEA_TITLES[idea.id].includes(idea.title) ? idea.title : IDEA_TITLES[idea.id][0],
+        right_now: text(idea.right_now, 300),
+        result_line: text(idea.result_line, 300),
+        hours: number(idea.hours),
+      })),
     all_matched_ids: list(body.all_matched_ids, 30).map((id) => text(id, 60)),
     matched_starters: list(body.matched_starters, 3).map((name) => text(name, 120)),
     estimate_1: number(body.estimate_1),
@@ -171,11 +180,17 @@ function cleanMapId(value) {
 }
 
 // Visitor text lands in GHL emails and contact exports. Drop angle brackets so it
-// can't become HTML, and neutralize a leading = + - @ tab or carriage return so a
-// spreadsheet won't run it as a formula.
+// can't become HTML, defang links (no scheme, "example[.]com") so a forged request
+// can't send clickable URLs from Blue Dot's domain, and neutralize a leading
+// = + - @ tab or carriage return so a spreadsheet won't run it as a formula.
 function text(value, max) {
   if (typeof value !== 'string') return '';
-  const clean = value.replace(/[<>]/g, '').trim().slice(0, max);
+  const clean = value
+    .replace(/[<>]/g, '')
+    .replace(/\b[a-z][a-z0-9+.-]*:\/\//gi, '')
+    .replace(/([a-z0-9-])\.(?=[a-z]{2,}\b)/gi, '$1[.]')
+    .trim()
+    .slice(0, max);
   return /^[=+\-@\t\r]/.test(clean) ? `'${clean}` : clean;
 }
 

@@ -93,6 +93,13 @@ export const STEPS = [
 export const EMAIL_STEP = QUESTIONS.length;
 export const MAP_STEP = QUESTIONS.length + 1;
 
+// Every fix title the page can show, by id. The lead relay only forwards these titles,
+// so a forged request can't put its own text in the emails GHL sends.
+export const FIX_TITLES = {};
+for (const {fixes} of Object.values(NICHES)) {
+  for (const {id, title} of fixes) (FIX_TITLES[id] ||= []).push(title);
+}
+
 export const CONSENT_LABEL = 'Send me Blue Dot updates too. I can unsubscribe any time.';
 
 export function resolve(value, answers) {

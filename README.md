@@ -58,15 +58,13 @@ There is no automated test suite. Run lint, format, and build before pushing. Li
 
 ## Deployment
 
-**Vercel (production):** `vercel.json` sets the build command, `dist` output, clean URLs, the `/live` → `/skills` redirect, and the security headers. Vercel ignores `public/_headers`, so `vercel.json` is what actually applies headers in production. Unknown URLs get `public/404.html`.
-
-**Cloudflare (alternative, not in use):** `wrangler.jsonc` points at `server/index.js`, which applies the same headers to the `dist` assets. Cloudflare Pages and Netlify read `public/_headers` instead.
+**Vercel (production):** `vercel.json` sets the build command, `dist` output, clean URLs, the `/live` → `/skills` redirect, and the security headers. Unknown URLs get `public/404.html`. `api/automationbuddy-lead.js` runs as a Vercel function.
 
 The domain is registered at Namecheap and points to Vercel.
 
 ## Security headers
 
-The Content-Security-Policy, other security headers, and `/assets/*` caching are defined in three places that must stay identical: `vercel.json` (production), `public/_headers`, and `server/index.js`. When you add a third-party origin, update all three.
+The Content-Security-Policy, other security headers, and `/assets/*` caching are defined in `vercel.json`. When you add a third-party origin, update the CSP there.
 
 ## Integrations
 

@@ -11,6 +11,7 @@ import {
   isEmail,
   leakFor,
   newMapId,
+  numberError,
   offersFor,
   packageFor,
   sendPlan,
@@ -18,6 +19,7 @@ import {
   NOT_READY,
   picked,
   whyFirst,
+  withRole,
 } from '../lib/automationbuddy-realestate.js';
 
 export default function RealEstateApp() {
@@ -29,7 +31,7 @@ export default function RealEstateApp() {
   const [emailError, setEmailError] = useState('');
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(null);
-  const [mapId] = useState(newMapId);
+  const [mapId, setMapId] = useState(newMapId);
   const heading = useRef(null);
   const firstRender = useRef(true);
 
@@ -47,9 +49,10 @@ export default function RealEstateApp() {
   const MAP_STEP = questions.length + 1;
   const question = questions[step];
   const canContinue = question ? answered(question, answers) : true;
+  const numberProblem = question?.type === 'number' ? numberError(question, answers) : '';
 
   function choose(key, value) {
-    setAnswers((prev) => ({...prev, [key]: value}));
+    setAnswers((prev) => (key === 'role' ? withRole(prev, value) : {...prev, [key]: value}));
   }
 
   function toggle(key, value) {
@@ -68,6 +71,7 @@ export default function RealEstateApp() {
   }
 
   async function next() {
+    if (sending || !canContinue) return;
     if (step === EMAIL_STEP) {
       if (!isEmail(email)) {
         setEmailError('Enter an email address like you@yourteam.com.');
@@ -77,6 +81,8 @@ export default function RealEstateApp() {
       setSending(true);
       setSent(await sendPlan({email, consent, website, mapId, answers}));
       setSending(false);
+      setStep(MAP_STEP);
+      return;
     }
     setStep((s) => s + 1);
   }
@@ -154,6 +160,8 @@ export default function RealEstateApp() {
                     type="text"
                     inputMode="numeric"
                     aria-labelledby="ab-question"
+                    aria-invalid={numberProblem ? 'true' : undefined}
+                    aria-describedby={numberProblem ? 'ab-number-error' : undefined}
                     placeholder={`e.g. ${question.placeholder}`}
                     value={answers.numbers?.[question.key] ?? ''}
                     onChange={(e) => setNumber(question.key, e.target.value.replace(/[^\d.,]/g, ''))}
@@ -161,6 +169,11 @@ export default function RealEstateApp() {
                   />
                 </span>
               </label>
+              {numberProblem && (
+                <p id="ab-number-error" className="ab-error" role="alert">
+                  {numberProblem}
+                </p>
+              )}
             </>
           )}
 
@@ -170,6 +183,7 @@ export default function RealEstateApp() {
                 Your plan is ready. Where should we send it?
               </h1>
               <form
+                id="ab-email-form"
                 className="ab-email"
                 noValidate
                 onSubmit={(e) => {
@@ -225,6 +239,8 @@ export default function RealEstateApp() {
               onRetake={() => {
                 setAnswers({});
                 setSent(null);
+                // A new plan is a new lead event; reusing the id could make GHL drop it as a duplicate.
+                setMapId(newMapId());
                 setStep(0);
                 window.scrollTo(0, 0);
               }}
@@ -233,12 +249,18 @@ export default function RealEstateApp() {
 
           <div className="ab-nav">
             {step > 0 && step < MAP_STEP && (
-              <button type="button" className="ab-back" onClick={() => setStep((s) => s - 1)}>
+              <button type="button" className="ab-back" onClick={() => setStep((s) => s - 1)} disabled={sending}>
                 Back
               </button>
             )}
             {step < MAP_STEP && (
-              <button type="button" className="ab-next" onClick={next} disabled={!canContinue || sending}>
+              <button
+                type={step === EMAIL_STEP ? 'submit' : 'button'}
+                form={step === EMAIL_STEP ? 'ab-email-form' : undefined}
+                className="ab-next"
+                onClick={step === EMAIL_STEP ? undefined : next}
+                disabled={!canContinue || sending}
+              >
                 {step === EMAIL_STEP ? (sending ? 'Sending' : 'Send my plan') : 'Continue'}{' '}
                 <span aria-hidden="true">&#8594;</span>
               </button>
@@ -256,13 +278,14 @@ function Choices({headingRef, question, multi = false, isOn, onPick}) {
       <h1 ref={headingRef} tabIndex={-1} id="ab-question">
         {question.question}
       </h1>
-      <div className="ab-choices" role={multi ? 'group' : 'radiogroup'} aria-labelledby="ab-question">
+      <div className="ab-choices" role="group" aria-labelledby="ab-question">
         {question.options.map((option) => (
           <button
             key={option}
             type="button"
-            role={multi ? 'checkbox' : 'radio'}
-            aria-checked={isOn(option)}
+            role={multi ? 'checkbox' : undefined}
+            aria-checked={multi ? isOn(option) : undefined}
+            aria-pressed={multi ? undefined : isOn(option)}
             className="ab-choice"
             onClick={() => onPick(option)}
           >

@@ -36,8 +36,7 @@
 .store-page a {
   color: inherit;
 }
-.store-page button,
-.store-page input {
+.store-page button {
   font: inherit;
 }
 .store-page h1,
@@ -243,48 +242,9 @@ body {
 .store-detail p {
   font-size: 16px;
 }
-.store-detail form,
-.store-delivery {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
 .store-detail h3 {
   font-size: 22px;
   font-weight: 700;
-}
-.store-detail input:not([type='checkbox']) {
-  width: 100%;
-  padding: 14px 16px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  background: white;
-  color: #111;
-}
-.store-consent {
-  display: flex;
-  align-items: start;
-  gap: 8px;
-  font-size: 14px;
-}
-.store-consent input {
-  accent-color: #111;
-  flex-shrink: 0;
-  width: 18px;
-  height: 18px;
-  margin: 2px 0;
-}
-.store-error {
-  color: #a52323 !important;
-  font-size: 14px !important;
-}
-.store-honey,
-.store-visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
 }
 .store-skip {
   position: absolute;

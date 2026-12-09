@@ -40,7 +40,7 @@ export function Notch({bottom = false}) {
 
 // Desktop: a notch at the top of the page that opens on hover or focus.
 // Touch and small screens: logo plus a menu button.
-export function Nav() {
+function Nav() {
   const [open, setOpen] = useState(false);
   const toggle = useRef(null);
   useEffect(() => {

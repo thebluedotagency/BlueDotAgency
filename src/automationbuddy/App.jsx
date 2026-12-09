@@ -44,6 +44,7 @@ export default function App() {
   }
 
   async function next() {
+    if (sending || !canContinue) return;
     if (step === EMAIL_STEP) {
       if (!isEmail(email)) {
         setEmailError('Enter an email address like you@business.com.');
@@ -53,6 +54,8 @@ export default function App() {
       setSending(true);
       setSent(await sendMap({email, consent, website, mapId, answers}));
       setSending(false);
+      setStep(MAP_STEP);
+      return;
     }
     setStep((s) => s + 1);
   }
@@ -99,6 +102,7 @@ export default function App() {
                 We found 3 fixes. Where should we send them?
               </h1>
               <form
+                id="ab-email-form"
                 className="ab-email"
                 noValidate
                 onSubmit={(e) => {
@@ -172,12 +176,18 @@ export default function App() {
 
           <div className="ab-nav">
             {step > 0 && step < MAP_STEP && (
-              <button type="button" className="ab-back" onClick={() => setStep((s) => s - 1)}>
+              <button type="button" className="ab-back" onClick={() => setStep((s) => s - 1)} disabled={sending}>
                 Back
               </button>
             )}
             {step < MAP_STEP && (
-              <button type="button" className="ab-next" onClick={next} disabled={!canContinue || sending}>
+              <button
+                type={step === EMAIL_STEP ? 'submit' : 'button'}
+                form={step === EMAIL_STEP ? 'ab-email-form' : undefined}
+                className="ab-next"
+                onClick={step === EMAIL_STEP ? undefined : next}
+                disabled={!canContinue || sending}
+              >
                 {step === EMAIL_STEP ? (sending ? 'Sending' : 'Send my map') : 'Continue'}{' '}
                 <span aria-hidden="true">&#8594;</span>
               </button>
@@ -195,13 +205,12 @@ function Question({headingRef, question, options, value, onChange}) {
       <h1 ref={headingRef} tabIndex={-1} id="ab-question">
         {question}
       </h1>
-      <div className="ab-choices" role="radiogroup" aria-labelledby="ab-question">
+      <div className="ab-choices" role="group" aria-labelledby="ab-question">
         {options.map((option) => (
           <button
             key={option}
             type="button"
-            role="radio"
-            aria-checked={value === option}
+            aria-pressed={value === option}
             className="ab-choice"
             onClick={() => onChange(option)}
           >

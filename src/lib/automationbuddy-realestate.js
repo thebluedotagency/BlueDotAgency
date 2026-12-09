@@ -7,7 +7,7 @@ export {isEmail, newMapId};
 export {CONSENT_LABEL} from './automationbuddy.js';
 
 // The 3 Agentify offers. Order on the results page follows the visitor's biggest leak.
-export const OFFERS = {
+const OFFERS = {
   speed: {
     id: 'speed-to-lead',
     title: 'Reply to every new lead in under 5 minutes',
@@ -27,6 +27,14 @@ export const OFFERS = {
   },
 };
 
+// Every offer title the plan can show, by id (the broker path renames speed-to-lead).
+// The lead relay only forwards these titles.
+export const OFFER_TITLES = {
+  [OFFERS.speed.id]: [OFFERS.speed.title, OFFERS.speedBroker.title],
+  [OFFERS.reactivation.id]: [OFFERS.reactivation.title],
+  [OFFERS.referral.id]: [OFFERS.referral.title],
+};
+
 const AGENTS_PAIN = "Agents on the team don't follow up";
 const PAINS = {
   'New leads go cold before anyone reaches them': 'speed',
@@ -38,20 +46,20 @@ const PAINS = {
 // Every pick-from-a-list question ends with Other. Iris asks what it means on the call,
 // so otherPicks() lists them in the GHL summary where she can spot them.
 // Picking Other shows an optional text box on the same screen (answers.other[key]).
-export const OTHER = 'Other';
+const OTHER = 'Other';
 export const OTHER_MAX = 100;
 
 // Screen 1 splits the quiz. Each role gets its own questions, diagnosis and fixes.
-export const ROLES = {solo: 'Solo agent', team: 'Team lead', broker: 'Broker or owner'};
+const ROLES = {solo: 'Solo agent', team: 'Team lead', broker: 'Broker or owner'};
 
-export function pathFor(answers) {
+function pathFor(answers) {
   if (answers.role === ROLES.solo) return 'solo';
   if (answers.role === ROLES.broker) return 'broker';
   return 'team'; // Team lead and Other
 }
 
 // The money leak inputs. One per screen, all optional. Values live in answers.numbers.
-export const NUMBER_FIELDS = [
+const NUMBER_FIELDS = [
   {key: 'leads_per_month', question: 'How many new leads do you get a month?', placeholder: '40'},
   {
     key: 'missed_of_10',
@@ -176,7 +184,7 @@ const PATHS = {
 };
 
 // Every question any path can ask (for the Other summary).
-export const QUESTIONS = Object.values(Q).concat(NUMBERS);
+const QUESTIONS = Object.values(Q).concat(NUMBERS);
 
 export function questionsFor(answers) {
   return PATHS[pathFor(answers)];
@@ -197,18 +205,40 @@ export function stepsFor(questions) {
 export function answered(question, answers) {
   const value = answers[question.key];
   if (question.type === 'many') return Array.isArray(value) && value.length > 0;
-  if (question.type === 'number') return true;
+  if (question.type === 'number') return !numberError(question, answers);
   return Boolean(value);
+}
+
+// A new role is a different set of questions, so answers from the old path must not leak
+// into the plan or the CRM. The typed numbers apply to every path and stay.
+export function withRole(answers, role) {
+  if (pathFor({role}) === pathFor(answers)) return {...answers, role};
+  return {role, numbers: answers.numbers, other: answers.other?.role ? {role: answers.other.role} : undefined};
+}
+
+function parseNumber(raw) {
+  return Number(String(raw).replace(/[$,\s]/g, ''));
 }
 
 // Whole, non-negative numbers only. Anything else counts as "not given".
 export function num(answers, key, max) {
   const raw = answers.numbers?.[key];
   if (raw === undefined || raw === '') return null;
-  const value = Number(String(raw).replace(/[$,\s]/g, ''));
-  if (!Number.isFinite(value) || value < 0) return null;
+  const value = parseNumber(raw);
+  if (!Number.isInteger(value) || value < 0) return null;
   if (max !== undefined && value > max) return null;
   return value;
+}
+
+// The message shown under a number field the visitor filled in wrong. Blank is fine: every number is optional.
+export function numberError(question, answers) {
+  const raw = answers.numbers?.[question.key];
+  if (raw === undefined || raw === '' || num(answers, question.key, question.max) !== null) return '';
+  const value = parseNumber(raw);
+  if (Number.isFinite(value) && value >= 0 && question.max !== undefined && value > question.max) {
+    return `Enter a number from 0 to ${question.max}, or leave it blank.`;
+  }
+  return 'Enter a whole number, or leave it blank.';
 }
 
 // Money leak: missed leads x their own close rate x their own commission.
@@ -225,7 +255,7 @@ export function leakFor(answers) {
   return {leads, missedOf10, per100, commission, missed, deals, monthly, yearly: monthly * 12};
 }
 
-export function otherPicks(answers) {
+function otherPicks(answers) {
   return QUESTIONS.filter(({key, type}) => {
     const value = answers[key];
     if (type === 'many') return Array.isArray(value) && value.includes(OTHER);
@@ -374,7 +404,7 @@ export async function sendPlan({email, consent, website, mapId, answers}) {
   const offers = offersFor(answers);
   const leak = leakFor(answers);
   const pkg = packageFor(answers);
-  const numbers = NUMBER_FIELDS.map(({key}) => [key, num(answers, key)])
+  const numbers = NUMBER_FIELDS.map(({key, max}) => [key, num(answers, key, max)])
     .filter(([, v]) => v !== null)
     .map(([k, v]) => `${k} ${v}`)
     .join(', ');
@@ -392,7 +422,7 @@ export async function sendPlan({email, consent, website, mapId, answers}) {
         route: 'call',
         business_type: 'Real estate',
         sub_type: answers.role,
-        team_size: answers.team_size || answers.agent_count,
+        team_size: pathFor(answers) === 'broker' ? answers.agent_count : answers.team_size,
         lead_volume: num(answers, 'leads_per_month') === null ? '' : `${num(answers, 'leads_per_month')} a month`,
         tools: `CRM: ${(answers.crm || []).join(', ')}. Sources: ${(answers.sources || []).join(', ')}`,
         top_pains: [answers.pain],

@@ -44,9 +44,9 @@ function Card({item}) {
   );
 }
 
-export function Storefront({content = seed, detail = false, guideId = 'shot-guide'}) {
+export function Storefront({content = seed, detail = false}) {
   const visible = content.items.filter((item) => item.visible);
-  const guide = visible.find((item) => item.id === guideId);
+  const guide = visible.find((item) => item.id === 'shot-guide');
   return (
     <div className="store-page" style={{'--store-accent': content.theme.accent}}>
       <a className="store-skip" href="#store-content">
@@ -137,11 +137,5 @@ function Guide({item}) {
 }
 
 export default function StoreApp() {
-  return (
-    <Storefront
-      content={seed}
-      detail={location.pathname.replace(/\/$/, '') === '/store/shot-guide'}
-      guideId={new URLSearchParams(location.search).get('item') || 'shot-guide'}
-    />
-  );
+  return <Storefront content={seed} detail={location.pathname.replace(/\/$/, '') === '/store/shot-guide'} />;
 }
