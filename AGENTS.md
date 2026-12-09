@@ -24,13 +24,13 @@ The goal is to build fast, conversion-focused, content-first pages with minimal 
 
 ## Component Guidelines
 
-- Keep components small and reusable; split large page files (e.g. `src/v3/Website.jsx`) into `/src/components` as sections grow
+- Keep components small and reusable; split large page files (e.g. `src/site/Home.jsx`) as sections grow
 - Separate UI from integration/business logic (e.g. consent/localStorage helpers, script-loading logic) rather than inlining it in JSX
 - Add `"use client"`-equivalent thinking naturally applies here — everything renders client-side, so scope interactivity to the smallest component that needs it
 
 ## Folder Structure
 
-- `/src` → entry points (`main.jsx`, `legal.jsx`, `styles.css`), the current site in `/src/v3`, the store in `/src/store`
+- `/src` → entry points (`main.jsx`, `legal.jsx`, `styles.css`), the current site in `/src/site`, the store in `/src/store`
 - `/src/lib` → shared helpers and third-party integration wrappers (create as needed)
 - `/public` → static assets — images, video, `robots.txt`, `sitemap.xml`, `_headers`
 - `/server` → Worker handler for asset routing and security headers

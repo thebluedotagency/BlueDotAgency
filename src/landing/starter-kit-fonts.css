@@ -1,0 +1,4 @@
+/* Self-hosted fonts for /starter-kit, so no font CDN is contacted before consent. */
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/inter/wght-italic.css';
+@import '@fontsource-variable/outfit/wght.css';

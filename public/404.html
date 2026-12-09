@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Page not found | Blue Dot</title>
+    <title>Page not found | The Blue Dot Agency</title>
     <meta name="robots" content="noindex" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" href="/assets/blue-dot/favicon-512.png" sizes="512x512" />
@@ -16,9 +16,10 @@
         place-content: center;
         gap: 24px;
         padding: 32px;
-        background: #0a0a0a;
+        background: #000;
         color: #fff;
-        font-family: 'DM Sans', Inter, Arial, sans-serif;
+        font-family: Inter, Arial, sans-serif;
+        letter-spacing: -0.02em;
       }
       img {
         width: 56px;
@@ -27,8 +28,8 @@
       h1 {
         margin: 0;
         font-size: clamp(40px, 8vw, 88px);
-        font-weight: 500;
-        letter-spacing: -0.03em;
+        font-weight: 600;
+        letter-spacing: -0.04em;
         line-height: 1;
       }
       nav {
@@ -37,9 +38,17 @@
         gap: 12px 24px;
       }
       a {
-        color: inherit;
-        border-bottom: 1px solid currentColor;
+        padding: 10px 16px;
+        border-radius: 50px;
+        background: #262626;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 500;
         text-decoration: none;
+      }
+      a:first-child {
+        background: #fff;
+        color: #000;
       }
     </style>
   </head>
@@ -48,8 +57,8 @@
     <h1>Page not found.</h1>
     <nav aria-label="Helpful links">
       <a href="/">Back to Blue Dot</a>
-      <a href="/work">Selected work</a>
-      <a href="/contact">Start a conversation</a>
+      <a href="/#work">Our work</a>
+      <a href="/contact">Contact</a>
     </nav>
   </body>
 </html>

@@ -10,8 +10,6 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: `${root}index.html`,
-        work: `${root}work/index.html`,
-        fold: `${root}work/the-fold/index.html`,
         contact: `${root}contact/index.html`,
         skills: `${root}skills/index.html`,
         startupSkills: `${root}startup-skills/index.html`,

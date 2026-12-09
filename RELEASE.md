@@ -2,6 +2,12 @@
 
 Production uses Vercel through the main branch of thebluedotagency/BlueDotAgency. The public domain points to Vercel. OpenAI Sites version 36 is a separate published copy and does not control the public domain.
 
+## Website 4.0 (Framer design rebuild)
+
+- Homepage and contact rebuilt from the Framer design: dark theme, notch navigation, starfield hero video, automations menu, pricing, comparison, FAQ. Legal pages and the 404 page use the same look.
+- `/work` and `/work/the-fold` removed; both 301 to `/#work`. The Framer About page is template content and is not built.
+- Removed `src/v3`, the old hero videos, unused cofounder photos and the CapCut hero script. Inter is now self-hosted; the main site no longer loads Google Fonts.
+
 ## Website 3.0
 
 Rollback commit: c4f48200d2b57fb1e3e9ebc3f74080d012133c98.

@@ -8,20 +8,16 @@
 // (which can trigger unrelated workflows) or inventing consent wording.
 const ALLOWED_HOSTS = ['services.leadconnectorhq.com', 'hooks.leadconnectorhq.com'];
 const PRODUCTION_ORIGINS = ['https://thebluedotagency.com', 'https://www.thebluedotagency.com'];
-const CONTACT_EVENTS = ['unlock', 'email', 'tips', 'fix-email', 'delete'];
 const MAX_BYTES = 20000;
 // Must match CONSENT_LABEL in src/lib/automationbuddy.js, the checkbox the visitor sees.
 const CONSENT_TEXT = 'Send me Blue Dot updates too. I can unsubscribe any time.';
 const MAP_LINK = 'https://thebluedotagency.com/automationbuddy';
+// Real estate leads come from /agentify, so their link goes back there.
+const AGENTIFY_LINK = 'https://thebluedotagency.com/agentify';
 const ROUTES = ['call', 'starter'];
-const BUTTON_TAGS = {
-  start: 'clicked-start',
-  example: 'clicked-example',
-  'diy-prompt': 'copied-diy-prompt',
-  'ghl-trial': 'clicked-ghl-trial',
-  'ai-studio-prompt': 'clicked-ai-studio-prompt',
-  'book-call': 'clicked-book-call',
-};
+// Only the events and buttons the pages actually send. Anything else is
+// rejected, so a forged request can't reach other branches of the GHL workflow.
+const BUTTON_TAGS = {'book-call': 'clicked-book-call'};
 
 // Best-effort limiter. Serverless instances do not share memory, so this only
 // slows bursts that hit one instance; pair it with a Vercel WAF rate-limit rule
@@ -31,6 +27,7 @@ const RATE_LIMITS = {ip: 20, email: 6};
 const hits = new Map();
 
 export default async function handler(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ok: false});
@@ -38,7 +35,11 @@ export default async function handler(req, res) {
   if (!allowedOrigins().includes(req.headers.origin)) {
     return res.status(403).json({ok: false});
   }
-  if (!String(req.headers['content-type'] || '').startsWith('application/json')) {
+  const mediaType = String(req.headers['content-type'] || '')
+    .split(';')[0]
+    .trim()
+    .toLowerCase();
+  if (mediaType !== 'application/json') {
     return res.status(415).json({ok: false});
   }
 
@@ -55,7 +56,10 @@ export default async function handler(req, res) {
   const payload = buildPayload(body);
   if (!payload) return res.status(400).json({ok: false});
 
-  const ip = String(req.headers['x-forwarded-for'] || '')
+  // Vercel sets x-vercel-forwarded-for itself; the plain header can carry client-supplied entries.
+  const ip = String(
+    req.headers['x-vercel-forwarded-for'] || req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || '',
+  )
     .split(',')[0]
     .trim();
   if (
@@ -100,10 +104,8 @@ function webhookUrl() {
 }
 
 function buildPayload(body) {
-  const event = body.event;
-  if (CONTACT_EVENTS.includes(event)) return contactPayload(body, event);
-  if (event === 'click') return clickPayload(body);
-  if (event === 'feedback') return feedbackPayload(body);
+  if (body.event === 'email') return contactPayload(body, 'email');
+  if (body.event === 'click') return clickPayload(body);
   return null;
 }
 
@@ -120,7 +122,7 @@ function contactPayload(body, event) {
     consent: body.consent === true,
     consent_text: CONSENT_TEXT,
     map_id: mapId,
-    map_link: MAP_LINK,
+    map_link: body.page === 'agentify' ? AGENTIFY_LINK : MAP_LINK,
     idempotency_key: `${mapId}:${event}`,
     route,
     summary: text(body.summary, 400),
@@ -146,7 +148,7 @@ function contactPayload(body, event) {
     estimate_2: number(body.estimate_2),
     estimate_3: number(body.estimate_3),
     estimate_total: number(body.estimate_total),
-    tags: ['automation-buddy', ...(route ? [`route-${route}`] : []), ...(event === 'tips' ? ['wants-tips'] : [])],
+    tags: ['automation-buddy', ...(route ? [`route-${route}`] : [])],
   };
 }
 
@@ -154,25 +156,9 @@ function clickPayload(body) {
   const email = cleanEmail(body.email);
   const mapId = cleanMapId(body.map_id);
   const button = typeof body.button === 'string' ? body.button : '';
-  let tag = Object.hasOwn(BUTTON_TAGS, button) ? BUTTON_TAGS[button] : null;
-  if (!tag && /^build-[a-z0-9_-]{1,50}$/.test(button)) tag = `clicked-${button}`;
+  const tag = Object.hasOwn(BUTTON_TAGS, button) ? BUTTON_TAGS[button] : null;
   if (!email || !mapId || !tag) return null;
   return {event: 'click', email, map_id: mapId, button, tags: [tag]};
-}
-
-function feedbackPayload(body) {
-  const ease = number(body.ease);
-  return {
-    event: 'feedback',
-    screen: text(body.screen, 60),
-    ease: ease !== null && Number.isInteger(ease) && ease >= 0 && ease <= 10 ? ease : null,
-    confusing: text(body.confusing, 1000),
-    features: list(body.features, 20).map((feature) => text(feature, 80)),
-    other: text(body.other, 1000),
-    helped: text(body.helped, 500),
-    email: cleanEmail(body.email) || '',
-    tags: ['automation-buddy-feedback'],
-  };
 }
 
 function cleanEmail(value) {
@@ -184,8 +170,13 @@ function cleanMapId(value) {
   return typeof value === 'string' && /^[0-9a-f]{16}$/.test(value) ? value : null;
 }
 
+// Visitor text lands in GHL emails and contact exports. Drop angle brackets so it
+// can't become HTML, and neutralize a leading = + - @ tab or carriage return so a
+// spreadsheet won't run it as a formula.
 function text(value, max) {
-  return typeof value === 'string' ? value.trim().slice(0, max) : '';
+  if (typeof value !== 'string') return '';
+  const clean = value.replace(/[<>]/g, '').trim().slice(0, max);
+  return /^[=+\-@\t\r]/.test(clean) ? `'${clean}` : clean;
 }
 
 function number(value) {
@@ -208,7 +199,13 @@ function limited(key, max) {
   const now = Date.now();
   const recent = (hits.get(key) || []).filter((time) => now - time < RATE_WINDOW_MS);
   recent.push(now);
+  // Re-insert so Map order runs least to most recently used, then evict from the
+  // old end. Clearing everything at once would let a flood reset every counter.
+  hits.delete(key);
   hits.set(key, recent);
-  if (hits.size > 5000) hits.clear();
+  for (const oldest of hits.keys()) {
+    if (hits.size <= 5000) break;
+    hits.delete(oldest);
+  }
   return recent.length > max;
 }

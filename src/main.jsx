@@ -1,64 +1,57 @@
 import {createRoot} from 'react-dom/client';
+import '@fontsource-variable/inter/opsz.css';
 import './styles.css';
-import {Website} from './v3/Website.jsx';
+import {Site} from './site/Site.jsx';
 import {LegalPage} from './legal.jsx';
 
-const legalPath = window.location.pathname.replace(/\/$/, '') || '/';
-const legalQuery = new URLSearchParams(window.location.search).get('legal');
-const legalType =
-  legalQuery === 'privacy' || legalPath === '/privacy-policy'
-    ? 'privacy'
-    : legalQuery === 'terms' || legalPath === '/terms-and-conditions'
-      ? 'terms'
-      : null;
+// Keep these strings in sync with the static <head> of each route's index.html.
+const pages = {
+  '/': {
+    title: 'The Blue Dot Agency | AI Automation and Premium Web Design',
+    description:
+      'AI automations made by engineers: voice receptionists, chatbots, booking, CRM and marketing automation, plus premium web design.',
+  },
+  '/contact': {
+    title: 'Contact | The Blue Dot Agency',
+    description: 'Have a project in mind? Email the Blue Dot team or book a call.',
+  },
+  '/privacy-policy': {
+    title: 'Privacy Policy | The Blue Dot Agency',
+    description: 'Privacy Policy for The Blue Dot Agency.',
+  },
+  '/terms-and-conditions': {
+    title: 'Terms of Service | The Blue Dot Agency',
+    description: 'Terms of Service for The Blue Dot Agency.',
+  },
+};
 
-const canonicalPath =
-  legalType === 'privacy'
+const query = new URLSearchParams(window.location.search).get('legal');
+const path =
+  query === 'privacy'
     ? '/privacy-policy'
-    : legalType === 'terms'
+    : query === 'terms'
       ? '/terms-and-conditions'
       : window.location.pathname.replace(/\/$/, '') || '/';
-const canonicalUrl = `https://www.thebluedotagency.com${canonicalPath}`;
-const canonical = document.querySelector('link[rel="canonical"]');
-if (canonical) canonical.href = canonicalUrl;
+const page = pages[path] || {title: 'Page not found | The Blue Dot Agency', description: pages['/'].description};
+const url = `https://www.thebluedotagency.com${path}`;
 
-if (legalType) {
-  const pageTitle = legalType === 'privacy' ? 'Privacy Policy' : 'Terms of Service';
-  document.title = `${pageTitle} | The Blue Dot Agency`;
-  document.querySelector('meta[name="description"]')?.setAttribute('content', `${pageTitle} for The Blue Dot Agency.`);
-  document.querySelector('meta[property="og:title"]')?.setAttribute('content', `${pageTitle} | The Blue Dot Agency`);
-  document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonicalUrl);
+document.title = page.title;
+document.querySelector('link[rel="canonical"]')?.setAttribute('href', url);
+document.querySelector('meta[property="og:url"]')?.setAttribute('content', url);
+for (const selector of [
+  'meta[name="description"]',
+  'meta[property="og:description"]',
+  'meta[name="twitter:description"]',
+])
+  document.querySelector(selector)?.setAttribute('content', page.description);
+for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]'])
+  document.querySelector(selector)?.setAttribute('content', page.title);
+if (!pages[path]) {
+  const robots = document.createElement('meta');
+  robots.name = 'robots';
+  robots.content = 'noindex';
+  document.head.appendChild(robots);
 }
-if (!legalType) {
-  const title =
-    canonicalPath === '/work'
-      ? 'Selected work | Blue Dot'
-      : canonicalPath === '/work/the-fold'
-        ? 'The Fold: From development to market | Blue Dot'
-        : canonicalPath === '/contact'
-          ? 'Start a conversation | Blue Dot'
-          : canonicalPath === '/'
-            ? 'Blue Dot | Commercial infrastructure for founder-led businesses'
-            : 'Page not found | Blue Dot';
-  const description =
-    canonicalPath === '/work/the-fold'
-      ? 'The strategy, websites, ecommerce, email and video behind The Fold’s route to market.'
-      : 'We build the business around the brilliance. Positioning, customer experience and systems for founder-led businesses.';
-  document.title = title;
-  for (const selector of [
-    'meta[name="description"]',
-    'meta[property="og:description"]',
-    'meta[name="twitter:description"]',
-  ])
-    document.querySelector(selector)?.setAttribute('content', description);
-  for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]'])
-    document.querySelector(selector)?.setAttribute('content', title);
-  document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonicalUrl);
-  if (!['/', '/work', '/work/the-fold', '/contact'].includes(canonicalPath)) {
-    const robots = document.createElement('meta');
-    robots.name = 'robots';
-    robots.content = 'noindex';
-    document.head.appendChild(robots);
-  }
-}
-createRoot(document.getElementById('root')).render(legalType ? <LegalPage type={legalType} /> : <Website />);
+
+const legal = path === '/privacy-policy' ? 'privacy' : path === '/terms-and-conditions' ? 'terms' : null;
+createRoot(document.getElementById('root')).render(legal ? <LegalPage type={legal} /> : <Site path={path} />);

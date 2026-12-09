@@ -1,4 +1,4 @@
-import {PrivacyChoices} from './components/PrivacyChoices.jsx';
+import {Shell} from './site/Layout.jsx';
 
 const contact = (
   <>
@@ -91,7 +91,8 @@ function PrivacyPolicy() {
             <strong>Plausible Analytics:</strong> website traffic measurement, loaded only after you allow analytics.
           </li>
           <li>
-            <strong>Cloudflare and OpenAI Sites:</strong> website delivery, security, and hosting infrastructure.
+            <strong>Vercel:</strong> website hosting and delivery, security, and the server function that passes
+            Automation Buddy answers to our CRM.
           </li>
         </Bullets>
         <p>
@@ -274,29 +275,9 @@ function Terms() {
 }
 
 export function LegalPage({type}) {
-  const privacy = type === 'privacy';
   return (
-    <div className="legal-page">
-      <header className="legal-header">
-        <a className="legal-logo" href="/" aria-label="Blue Dot home">
-          <img src="/assets/blue-dot/blue-dot-mark.svg" alt="" width="54" height="54" />
-          blue dot
-        </a>
-        <a href="/">Return to website</a>
-      </header>
-      <main className="legal-content">{privacy ? <PrivacyPolicy /> : <Terms />}</main>
-      <footer className="legal-footer">
-        <a className="legal-logo" href="/" aria-label="Blue Dot home">
-          <img src="/assets/blue-dot/blue-dot-mark.svg" alt="" width="54" height="54" />
-          blue dot
-        </a>
-        <span>© 2026 The Blue Dot Agency</span>
-        <nav>
-          <a href="/privacy-policy">Privacy Policy</a>
-          <a href="/terms-and-conditions">Terms of Service</a>
-        </nav>
-        <PrivacyChoices />
-      </footer>
-    </div>
+    <Shell>
+      <article className="bd-page bd-wrap legal-content">{type === 'privacy' ? <PrivacyPolicy /> : <Terms />}</article>
+    </Shell>
   );
 }

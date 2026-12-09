@@ -384,6 +384,7 @@ export async function sendPlan({email, consent, website, mapId, answers}) {
       headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({
         event: 'email',
+        page: 'agentify',
         email: email.trim(),
         consent,
         website,

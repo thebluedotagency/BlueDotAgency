@@ -359,7 +359,7 @@ function Plan({headingRef, answers, sent, onBook, onRetake}) {
 
       <div className="ab-part">
         <h2>Work We've Built</h2>
-        <a className="ab-proof" href="/work/the-fold">
+        <a className="ab-proof" href="/#work">
           <img src="/assets/blue-dot/fold-site.jpg" alt="The Fold product website" loading="lazy" />
           <span>
             <strong>The Fold, Canary MedTech</strong>
@@ -367,7 +367,7 @@ function Plan({headingRef, answers, sent, onBook, onRetake}) {
             CRM, and filmed his video sales letters.
           </span>
         </a>
-        <a className="ab-proof" href="/work/the-fold">
+        <a className="ab-proof" href="/#work">
           <img src="/assets/blue-dot/eric-site.jpg" alt="Eric L. Harris's founder website" loading="lazy" />
           <span>
             <strong>Eric L. Harris, founder site</strong>

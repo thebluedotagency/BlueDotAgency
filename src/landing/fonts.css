@@ -1,0 +1,2 @@
+/* Self-hosted fonts for the standalone landing pages, so no font CDN is contacted before consent. */
+@import '@fontsource-variable/inter/wght.css';
