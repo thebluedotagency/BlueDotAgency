@@ -1,0 +1,243 @@
+/* Work ring: portfolio cards slotted into a spinning Rolodex, and the case study dialog. */
+.wr > h2 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+.wr-stage {
+  position: relative;
+  height: clamp(420px, 66vh, 680px);
+  perspective: 1200px;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.wr-stage.is-drag {
+  cursor: grabbing;
+}
+.wr-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-style: preserve-3d;
+}
+.wr-card {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-style: preserve-3d;
+}
+.wr-lift {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.wr-card:hover .wr-lift,
+.wr-card:focus-visible .wr-lift {
+  transform: translateY(-36px);
+}
+.wr-card:focus-visible {
+  outline: none;
+}
+.wr-card:focus-visible .wr-face {
+  outline: 3px solid var(--mark-blue);
+  outline-offset: 3px;
+}
+.wr-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
+}
+.wr-back {
+  transform: rotateY(180deg);
+}
+.wr-face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.wr-hint {
+  margin: 0 0 14px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 15px;
+}
+.wr-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 18px;
+  margin: 0;
+  padding: 0 20px;
+  list-style: none;
+}
+.wr-list button {
+  min-height: 44px;
+  padding: 0 6px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.wr-list button:hover,
+.wr-list button:focus-visible {
+  border-color: var(--text);
+}
+
+/* The card while it flies out and flips open */
+.wr-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: var(--bg);
+  opacity: 0;
+  pointer-events: none;
+}
+.wr-fly {
+  position: fixed;
+  z-index: 91;
+  perspective: 1800px;
+  pointer-events: none;
+}
+.wr-fi {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.wr-fi img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6);
+}
+.wr-fi .wr-bk {
+  transform: rotateY(180deg);
+}
+
+/* Case study */
+.wr-dialog {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--bg);
+  color: var(--text);
+  overflow-y: auto;
+}
+.wr-dialog::backdrop {
+  background: var(--bg);
+}
+.wr-case {
+  width: min(1180px, 92vw);
+  margin: 0 auto;
+  padding: 20px 0 60px;
+}
+.wr-close {
+  position: sticky;
+  top: 12px;
+  z-index: 2;
+  display: block;
+  min-height: 44px;
+  margin: 0 0 12px auto;
+  padding: 0 20px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--button-dark);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.wr-hero,
+.wr-pages img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  background: var(--card);
+}
+.wr-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 48px;
+  padding: 40px 0;
+}
+.wr-head h2 {
+  margin: 0 0 16px;
+  font-size: clamp(34px, 5vw, 52px);
+  line-height: 1.05;
+}
+.wr-head p {
+  max-width: 62ch;
+  margin: 0 0 14px;
+  color: var(--soft);
+}
+.wr-credit {
+  font-size: 14px;
+  color: var(--muted) !important;
+}
+.wr-head dl {
+  display: grid;
+  grid-template-columns: 7em minmax(0, 1fr);
+  gap: 10px 16px;
+  align-content: start;
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.wr-head dt {
+  color: var(--muted);
+}
+.wr-head dd {
+  margin: 0;
+  font-weight: 500;
+}
+.wr-pages {
+  display: grid;
+  gap: 18px;
+}
+.wr-next {
+  display: block;
+  width: 100%;
+  padding: 56px 0 20px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 600;
+  cursor: pointer;
+}
+.wr-next small {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+@media (max-width: 700px) {
+  .wr-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}
