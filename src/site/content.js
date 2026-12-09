@@ -36,40 +36,6 @@ export const steps = [
   },
 ];
 
-// Ordered by column so the masonry layout reads top to bottom, left to right.
-export const automations = [
-  {
-    id: 'chat',
-    title: '24/7 AI Chat Assistant.',
-    body: 'Answers questions, captures leads and books calls on your website, day or night. Live in 3 to 5 days.',
-  },
-  {
-    id: 'lead',
-    title: 'Never Miss a Lead.',
-    body: 'Missed call text back and instant replies to every new lead in under 5 minutes. Live in 2 to 3 days.',
-  },
-  {
-    id: 'voice',
-    title: 'AI Voice Receptionist.',
-    body: 'Answers every call, qualifies the caller and books the appointment, 24/7. Live in 5 to 7 days.',
-  },
-  {
-    id: 'review',
-    title: 'Review and Referral Engine.',
-    body: 'Asks for a Google review after every job, plus referral and anniversary check-ins. Live in 2 to 3 days.',
-  },
-  {
-    id: 'database',
-    title: 'Database Reactivation.',
-    body: 'Wakes up old leads already sitting in your CRM and routes every reply to you. Live in 5 days.',
-  },
-  {
-    id: 'booking',
-    title: 'Booking and No-Show Recovery.',
-    body: 'Online booking, automatic reminders and instant rebooking when someone misses. Live in 2 days.',
-  },
-];
-
 export const about = [
   'Blue Dot was built to give non-technical business owners access to frontier-level agentic systems, without the implementation headaches.',
   'Our co-founder and CTO is a software engineer who helps us create, audit and ship enterprise-level solutions. Every build comes with maintenance and support packages to keep your business running.',
@@ -180,18 +146,6 @@ export const faqs = [
     'We offer comprehensive support, including onboarding assistance, troubleshooting, and ongoing updates. Our team is available to help with any questions or technical issues you may have.',
   ],
 ];
-
-export const personas = [
-  ['Calista', 'Customer support specialist'],
-  ['David', 'Sales manager'],
-  ['Kate', 'Business Development'],
-  ['Chris', 'Social Media Manager'],
-  ['Sophie', 'Designer'],
-  ['Badger', 'SEO specialist'],
-  ['Emma', 'Recruiter'],
-  ['Jhonny', 'Data Analyst'],
-  ['Julie', 'Copywriter'],
-].map(([name, role], i) => ({name, role, src: asset(`persona-${(i % 8) + 1}.webp`)}));
 
 export const toolIcons = {
   projects: [1, 2, 3].map((n) => asset(`tool-${n}.webp`)),

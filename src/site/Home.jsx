@@ -2,7 +2,6 @@ import {useRef} from 'react';
 import {
   about,
   automationBuddyUrl,
-  automations,
   bookingUrl,
   clientLogos,
   comparison,
@@ -13,18 +12,7 @@ import {
   work,
 } from './content.js';
 import {Button, Mark, Notch} from './Layout.jsx';
-import {
-  AuditPanel,
-  BookingVisual,
-  ChatVisual,
-  ExpenseVisual,
-  Icon,
-  IntegrationsPanel,
-  MarketingVisual,
-  PersonaVisual,
-  UpdatesPanel,
-  VoiceVisual,
-} from './Visuals.jsx';
+import {AuditPanel, Icon, IntegrationsPanel, UpdatesPanel} from './Visuals.jsx';
 import './home.css';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -80,7 +68,7 @@ function Statement() {
   return (
     <section className="bd-statement">
       <span aria-hidden="true">24/7</span>
-      <p>Voice receptionists, chatbots, booking, CRM, and marketing automation — all connected, all live 24/7.</p>
+      <p>Voice receptionists, chatbots, booking, CRM, and marketing automation, all connected, all live 24/7.</p>
     </section>
   );
 }
@@ -107,39 +95,6 @@ function Steps() {
           );
         })}
       </ol>
-    </section>
-  );
-}
-
-const automationVisuals = {
-  chat: ChatVisual,
-  lead: PersonaVisual,
-  voice: VoiceVisual,
-  review: MarketingVisual,
-  database: ExpenseVisual,
-  booking: BookingVisual,
-};
-
-function Automations() {
-  return (
-    <section className="bd-section bd-wrap bd-center" aria-labelledby="menu-title">
-      <Tag>Automations Menu</Tag>
-      <h2 id="menu-title">Live in Days and Weeks, Not Months Like Traditional Consultants.</h2>
-      <ul className="bd-bento">
-        {automations.map((item) => {
-          const Visual = automationVisuals[item.id];
-          return (
-            <li key={item.id} className={`bd-card bd-auto bd-auto-${item.id}`}>
-              <p>
-                <strong>{item.title}</strong> {item.body}
-              </p>
-              <div className="bd-auto-visual" aria-hidden="true">
-                <Visual />
-              </div>
-            </li>
-          );
-        })}
-      </ul>
     </section>
   );
 }
@@ -347,7 +302,6 @@ export function Home() {
       <Hero />
       <Statement />
       <Steps />
-      <Automations />
       <About />
       <Work />
       <Pricing />
