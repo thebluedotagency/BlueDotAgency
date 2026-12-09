@@ -22,7 +22,7 @@ const Bullets = ({children}) => <ul>{children}</ul>;
 function PrivacyPolicy() {
   return (
     <>
-      <p className="legal-kicker">Effective Date: September 3, 2026</p>
+      <p className="legal-kicker">Effective Date: December 8, 2026</p>
       <h1>Privacy Policy</h1>
       <p className="legal-lead">
         Employ AI, an S corporation doing business as The Blue Dot Agency, operates this website. This notice explains
@@ -36,7 +36,11 @@ function PrivacyPolicy() {
             send us.
           </li>
           <li>Appointment information and communication preferences submitted through our booking provider.</li>
-          <li>Chat content and related interaction records when you choose to use the website chat.</li>
+          <li>
+            Automation Buddy and Agentify answers, such as your type of business, team size, lead sources, tools, how
+            quickly you reply to leads, and any optional numbers or notes you type, along with your email address, your
+            choice about Blue Dot updates, and whether you click to book a call.
+          </li>
           <li>
             Technical and usage information, such as IP address, browser, device, referring page, pages viewed, and
             interaction data.
@@ -45,7 +49,7 @@ function PrivacyPolicy() {
         </Bullets>
         <p>
           Please do not submit sensitive personal information, health information, financial account credentials,
-          government identification numbers, or emergency information through the website chat or booking form.
+          government identification numbers, or emergency information through our forms, quizzes, or booking page.
         </p>
       </Section>
       <Section title="2. How We Use Information">
@@ -54,23 +58,24 @@ function PrivacyPolicy() {
             Send the Blue Dot welcome series and newsletter when you subscribe, and manage your email preferences.
           </li>
           <li>Respond to inquiries and schedule conversations.</li>
+          <li>Prepare your Automation Buddy or Agentify results and follow up with you about them.</li>
           <li>Provide requested services and communicate about appointments.</li>
           <li>Operate, secure, troubleshoot, and improve the website.</li>
           <li>Understand website use when you permit analytics.</li>
           <li>Maintain consent and opt-out records and meet legal obligations.</li>
         </Bullets>
       </Section>
-      <Section title="3. AI-Assisted Chat and Automation">
+      <Section title="3. Automation Buddy and Agentify">
         <p>
-          Our website chat may use artificial intelligence and automated tools to provide initial responses, route
-          inquiries, and assist with scheduling. You are interacting with an automated system unless a team member joins
-          the conversation. AI responses may be incomplete or inaccurate and are not professional, legal, medical,
-          financial, or emergency advice.
+          Automation Buddy and Agentify are short questionnaires. Your results are chosen by fixed rules from your
+          answers, not by artificial intelligence, and any dollar estimate is simple arithmetic using only the numbers
+          you type. Results are general suggestions, not professional or financial advice or a promise of any outcome.
         </p>
         <p>
-          Chat content may be processed and stored by LeadConnector or GoHighLevel and their service providers so the
-          chat can operate, conversations can be reviewed, and our team can respond. Do not use the chat for
-          emergencies. If you or someone else may be in immediate danger, contact local emergency services.
+          When you enter your email, your answers are sent through our Vercel server function to our GoHighLevel
+          account, where we store them with your contact record and our team is notified so we can follow up. We send
+          you Blue Dot updates only if you tick the box for them. Your IP address and email address are held briefly in
+          server memory to limit abuse, and are not otherwise logged by our function.
         </p>
       </Section>
       <Section title="4. Service Providers and Data Flows">
@@ -175,7 +180,7 @@ function PrivacyPolicy() {
 function Terms() {
   return (
     <>
-      <p className="legal-kicker">Effective Date: September 3, 2026</p>
+      <p className="legal-kicker">Effective Date: December 8, 2026</p>
       <h1>Terms of Service</h1>
       <p className="legal-lead">
         Employ AI, an S corporation doing business as The Blue Dot Agency, operates this website. In these terms, “The
@@ -198,11 +203,11 @@ function Terms() {
           business result.
         </p>
       </Section>
-      <Section title="3. AI-Assisted Chat">
+      <Section title="3. Automation Buddy and Agentify Results">
         <p>
-          The website chat may use artificial intelligence and automation. AI responses may be incomplete or inaccurate
-          and are provided only for general information, routing, and scheduling. Do not rely on the chat for
-          emergencies or regulated professional advice, and do not submit sensitive personal information through it.
+          Automation Buddy and Agentify suggest automations and, if you enter your own numbers, estimate revenue you may
+          be missing. Results are general information based only on your answers. They are not professional or financial
+          advice and do not guarantee any result. Do not submit sensitive personal information through them.
         </p>
       </Section>
       <Section title="4. Appointments and Communications">
@@ -232,9 +237,9 @@ function Terms() {
       </Section>
       <Section title="6. Third-Party Services">
         <p>
-          The website links to and uses services operated by third parties, including appointment and chat providers.
-          Their services may be governed by separate terms. We are not responsible for third-party websites or services
-          we do not control.
+          The website links to and uses services operated by third parties, including appointment, form, and customer
+          relationship management providers. Their services may be governed by separate terms. We are not responsible
+          for third-party websites or services we do not control.
         </p>
       </Section>
       <Section title="7. Purchases and Recurring Services">
