@@ -11,7 +11,10 @@ const BH = 196;
 const MAX_DOTS = 300;
 const MAX_COINS = 12;
 
-const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const wait = (ms) =>
+  new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  });
 const short = (value) => String(Math.round(value * 100) / 100);
 
 export default function LeakAnimation({leak}) {

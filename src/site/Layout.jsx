@@ -42,13 +42,13 @@ export function Notch({bottom = false}) {
 // Touch and small screens: logo plus a menu button.
 function Nav() {
   const [open, setOpen] = useState(false);
-  const toggle = useRef(null);
+  const toggleRef = useRef(null);
   useEffect(() => {
     if (!open) return;
     const onKey = (event) => {
       if (event.key !== 'Escape') return;
       setOpen(false);
-      toggle.current?.focus();
+      toggleRef.current?.focus();
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
@@ -74,7 +74,7 @@ function Nav() {
           <Mark size={28} />
         </a>
         <button
-          ref={toggle}
+          ref={toggleRef}
           className="bd-burger"
           aria-expanded={open}
           aria-controls="bd-mobile-menu"

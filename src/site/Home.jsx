@@ -171,9 +171,9 @@ function Stars() {
 }
 
 function Work() {
-  const track = useRef(null);
+  const trackRef = useRef(null);
   const scroll = (direction) => {
-    const el = track.current;
+    const el = trackRef.current;
     const card = el.querySelector('li');
     el.scrollBy({left: direction * (card.offsetWidth + 10), behavior: reducedMotion ? 'auto' : 'smooth'});
   };
@@ -191,7 +191,7 @@ function Work() {
           </button>
         </div>
       </div>
-      <ul className="bd-work" ref={track}>
+      <ul className="bd-work" ref={trackRef}>
         {work.map((item) => (
           <li key={item.name} className="bd-work-card">
             <img

@@ -24,15 +24,15 @@ export default function App() {
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(null);
   const [mapId] = useState(newMapId);
-  const heading = useRef(null);
-  const firstRender = useRef(true);
+  const headingRef = useRef(null);
+  const firstRenderRef = useRef(true);
 
   useEffect(() => {
-    if (firstRender.current) {
-      firstRender.current = false;
+    if (firstRenderRef.current) {
+      firstRenderRef.current = false;
       return;
     }
-    heading.current?.focus();
+    headingRef.current?.focus();
   }, [step]);
 
   const question = QUESTIONS[step];
@@ -88,7 +88,7 @@ export default function App() {
         <main className="ab-main">
           {question && (
             <Question
-              headingRef={heading}
+              headingRef={headingRef}
               question={resolve(question.question, answers)}
               options={resolve(question.options, answers)}
               value={answers[question.key]}
@@ -98,7 +98,7 @@ export default function App() {
 
           {step === EMAIL_STEP && (
             <>
-              <h1 ref={heading} tabIndex={-1}>
+              <h1 ref={headingRef} tabIndex={-1}>
                 We found 3 fixes. Where should we send them?
               </h1>
               <form
@@ -151,7 +151,7 @@ export default function App() {
 
           {step === MAP_STEP && (
             <section className="ab-map" aria-labelledby="ab-map-title">
-              <h1 id="ab-map-title" ref={heading} tabIndex={-1}>
+              <h1 id="ab-map-title" ref={headingRef} tabIndex={-1}>
                 Your top 3 fixes
               </h1>
               <ol>

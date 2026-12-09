@@ -15,7 +15,7 @@ npm run dev           # Vite dev server (marketing site)
 npm run dev:store     # Store preview at http://127.0.0.1:5194/store (STORE_PORT overrides)
 npm run build         # Prerenders store HTML, then vite build -> dist/
 npm run preview       # Serve dist/ locally
-npm run lint          # ESLint (react-hooks rules)
+npm run lint          # ESLint: core habits, React, react-hooks, jsx-a11y; browser vs Node globals
 npm run format        # Prettier check; format:write to fix
 ```
 

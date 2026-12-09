@@ -32,15 +32,15 @@ export default function RealEstateApp() {
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(null);
   const [mapId, setMapId] = useState(newMapId);
-  const heading = useRef(null);
-  const firstRender = useRef(true);
+  const headingRef = useRef(null);
+  const firstRenderRef = useRef(true);
 
   useEffect(() => {
-    if (firstRender.current) {
-      firstRender.current = false;
+    if (firstRenderRef.current) {
+      firstRenderRef.current = false;
       return;
     }
-    heading.current?.focus();
+    headingRef.current?.focus();
   }, [step]);
 
   const questions = questionsFor(answers);
@@ -115,7 +115,7 @@ export default function RealEstateApp() {
         <main className="ab-main">
           {question?.type === 'one' && (
             <Choices
-              headingRef={heading}
+              headingRef={headingRef}
               question={question}
               isOn={(option) => answers[question.key] === option}
               onPick={(option) => choose(question.key, option)}
@@ -124,7 +124,7 @@ export default function RealEstateApp() {
 
           {question?.type === 'many' && (
             <Choices
-              headingRef={heading}
+              headingRef={headingRef}
               question={question}
               multi
               isOn={(option) => (answers[question.key] || []).includes(option)}
@@ -148,7 +148,7 @@ export default function RealEstateApp() {
 
           {question?.type === 'number' && (
             <>
-              <h1 ref={heading} tabIndex={-1} id="ab-question">
+              <h1 ref={headingRef} tabIndex={-1} id="ab-question">
                 {question.question}
               </h1>
               <label className="ab-field">
@@ -179,7 +179,7 @@ export default function RealEstateApp() {
 
           {step === EMAIL_STEP && (
             <>
-              <h1 ref={heading} tabIndex={-1}>
+              <h1 ref={headingRef} tabIndex={-1}>
                 Your plan is ready. Where should we send it?
               </h1>
               <form
@@ -232,7 +232,7 @@ export default function RealEstateApp() {
 
           {step === MAP_STEP && (
             <Plan
-              headingRef={heading}
+              headingRef={headingRef}
               answers={answers}
               sent={sent}
               onBook={() => trackBookCall({email, mapId})}
