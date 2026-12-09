@@ -83,14 +83,14 @@ export const work = [
     site: 'ericlharris.com',
     href: 'https://ericlharris.com',
     body: 'Personal brand website for Eric Harris, founder and strategist.',
-    image: {src: asset('work-eric.webp'), alt: 'Portrait of Eric Harris', position: '40% center'},
+    image: {src: asset('work-eric.webp'), alt: 'Portrait of Eric Harris', position: '78% center'},
   },
   {
     name: 'The Fold',
     site: 'getthefold.com',
     href: 'https://getthefold.com',
     body: 'Pre-order website, email newsletter and inventory system for Fold, the at-home wheelchair scale.',
-    image: {src: asset('work-fold.webp'), alt: 'Fold by Canary MedTech logo', position: 'center', fit: 'contain'},
+    image: {src: asset('work-fold.webp'), alt: 'Fold by Canary MedTech logo', position: 'center'},
   },
   {
     name: 'Whiteout Tequila',

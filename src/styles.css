@@ -415,6 +415,11 @@ summary:focus-visible {
   color: var(--muted);
   font-size: 14px;
 }
+.bd-footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
 @media (max-width: 809px) {
   .bd-footer {
     margin-top: 80px;

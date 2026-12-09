@@ -205,17 +205,20 @@ function Work() {
             <div className="bd-work-top">
               <div>
                 <h3>{item.name}</h3>
-                {item.href ? (
-                  <a href={item.href} target="_blank" rel="noreferrer">
-                    {item.site}
-                  </a>
-                ) : (
-                  <span>{item.site}</span>
-                )}
+                <span>{item.site}</span>
               </div>
               <Stars />
             </div>
             <p>{item.body}</p>
+            {item.href && (
+              <a
+                className="bd-work-link"
+                href={item.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${item.name}: visit ${item.site} (opens in a new tab)`}
+              />
+            )}
           </li>
         ))}
       </ul>

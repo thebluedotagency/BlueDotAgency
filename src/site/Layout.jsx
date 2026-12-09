@@ -129,8 +129,10 @@ export function Footer() {
       </div>
       <div className="bd-footer-bottom">
         <span>© 2026 The Blue Dot Agency</span>
-        <a href="/privacy-policy">Privacy Policy</a>
-        <a href="/terms-and-conditions">Terms and Conditions</a>
+        <span className="bd-footer-legal">
+          <a href="/privacy-policy">Privacy Policy</a>
+          <a href="/terms-and-conditions">Terms and Conditions</a>
+        </span>
       </div>
       <PrivacyChoices />
     </footer>

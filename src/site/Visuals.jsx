@@ -99,7 +99,7 @@ export function AuditPanel() {
 }
 
 const integrationGroups = [
-  [null, null, toolIcons.projects],
+  ['Project Management', 'Sync tasks and updates with project management tools.', toolIcons.projects],
   ['Team Communication', 'Share workflow updates directly in chat apps.', toolIcons.chat],
   ['Sales Tools', 'Streamline your sales pipeline with AI.', toolIcons.sales],
   ['Customer Support', 'Automation to your customer chat systems.', toolIcons.support],
@@ -108,32 +108,52 @@ const integrationGroups = [
 export function IntegrationsPanel() {
   return (
     <Panel title="Integrations" sub="Seamlessly integrates with your tools" className="bd-fade">
-      <div className="bd-integrations">
-        {integrationGroups.map(([title, sub, icons], i) => (
-          <div key={i}>
-            {title && <strong>{title}</strong>}
-            {sub && <small>{sub}</small>}
-            <div className="bd-tool-row">
-              {icons.map((src, j) => (
-                <img key={j} src={src} alt="" width="16" height="16" loading="lazy" />
-              ))}
-              <span className="bd-chip">+ Request more</span>
+      <div className="bd-integrations-clip">
+        <div className="bd-integrations">
+          {[...integrationGroups, ...integrationGroups].map(([title, sub, icons], i) => (
+            <div key={i}>
+              <strong>{title}</strong>
+              <small>{sub}</small>
+              <div className="bd-tool-row">
+                {icons.map((src, j) => (
+                  <img key={j} src={src} alt="" width="16" height="16" loading="lazy" />
+                ))}
+                <span className="bd-chip">+ Request more</span>
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </Panel>
   );
 }
 
-const updates = [
-  ['new', 'Slack integration is now available'],
-  ['new', 'Dark mode is now available'],
-  ['improved', '30% Faster Loading'],
-  ['new', 'Bottleneck Detection added'],
-  ['new', 'Better Calendar Sync'],
-  ['improved', 'AI deadline insights'],
-  ['fixed', '2FA Security Fixes'],
+const updateMonths = [
+  {
+    title: 'July 2025 update',
+    sub: 'List of updates we made in July.',
+    items: [
+      ['new', 'Slack integration is now available'],
+      ['new', 'Dark mode is now available'],
+      ['improved', '30% Faster Loading'],
+      ['new', 'Bottleneck Detection added'],
+      ['new', 'Better Calendar Sync'],
+      ['improved', 'AI deadline insights'],
+      ['fixed', '2FA Security Fixes'],
+    ],
+  },
+  {
+    title: 'Sep 2025 update',
+    sub: 'List of updates we made in Sep.',
+    items: [
+      ['new', 'Added email automation'],
+      ['fixed', 'Supports larger datasets'],
+      ['improved', 'UI bugs on mobile dashboard'],
+      ['new', 'Quick start onboarding'],
+      ['fixed', 'Response time on AI chat reduced by 30%'],
+      ['new', 'Stripe integration for automated billing'],
+    ],
+  },
 ];
 
 export function UpdatesPanel() {
@@ -148,17 +168,21 @@ export function UpdatesPanel() {
           <Icon name="arrowRight" size={10} />
         </span>
       </div>
-      <div className="bd-updates">
-        <strong>July 2025 update</strong>
-        <small>List of updates we made in July.</small>
-        <ul>
-          {updates.map(([kind, text]) => (
-            <li key={text} className={kind}>
-              {text}
-              <Icon name="external" size={9} />
-            </li>
-          ))}
-        </ul>
+      <div className="bd-updates-stack">
+        {updateMonths.map((month) => (
+          <div key={month.title} className="bd-updates">
+            <strong>{month.title}</strong>
+            <small>{month.sub}</small>
+            <ul>
+              {month.items.map(([kind, text]) => (
+                <li key={text} className={kind}>
+                  {text}
+                  <Icon name="external" size={9} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </Panel>
   );
