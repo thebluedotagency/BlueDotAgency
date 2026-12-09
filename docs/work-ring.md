@@ -35,7 +35,7 @@ The spinning Rolodex of project cards right under the "Voice receptionists, chat
 ## Rules
 
 - Real work only. Credit anything Blue Dot didn't make with `credit`.
-- **The Fold is hidden on purpose.** Canary's contract needs Eric Harris's written OK before their work is shown. Remove `hidden: true` only after that.
+- **The Fold is hidden on purpose.** Canary's contract needs Eric Harris's written OK before their work is shown. Remove `hidden: true` only after that. Its image files are kept out of the repo until then, because anything in `public/` can be opened by URL even when hidden.
 - No em dashes in any copy.
 
 ## Behavior Notes

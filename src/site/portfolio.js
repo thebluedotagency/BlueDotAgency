@@ -64,6 +64,8 @@ export const portfolio = [
     id: 'the-fold',
     folder: 'fold',
     // Hidden until Eric Harris approves in writing. Canary's contract requires it.
+    // Its images are not in the repo yet, so nothing is public. Add them to
+    // public/assets/blue-dot/work/fold/ when he says yes, then delete `hidden`.
     hidden: true,
     name: 'The Fold',
     client: 'Canary MedTech',
