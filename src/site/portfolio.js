@@ -185,7 +185,7 @@ export const portfolio = [
     folder: 'eyesin',
     name: 'Eyes In',
     year: '2026',
-    category: 'AI Video Effect',
+    category: '3 Second AI Effect',
     tags: ['AI Video'],
     made: 'AI video effect from a selfie video, made in Higgsfield',
     text: [
