@@ -1,6 +1,6 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {arrangeCards} from '../lib/ring-order.js';
-import {cardSrc, pageSrc, portfolio} from './portfolio.js';
+import {cardSrc, categories, pageSrc, portfolio} from './portfolio.js';
 import './work-ring.css';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -14,6 +14,7 @@ const nextFrame = () =>
   });
 
 const projects = portfolio.filter((p) => !p.hidden);
+const shownCategories = categories.filter((c) => projects.some((p) => p.tags?.includes(c)));
 
 function CaseStudy({project, onClose, heroRef}) {
   const i = projects.indexOf(project);
@@ -76,17 +77,32 @@ function CaseStudy({project, onClose, heroRef}) {
 }
 
 export function WorkRing() {
-  const cards = useMemo(
-    () => arrangeCards(projects.flatMap((project) => project.cards.map((kind, n) => ({project, kind, n: n + 1})))),
-    [],
-  );
+  // Two laps of the same order keep the ring dense; the seam still follows the no-repeat rule.
+  const cards = useMemo(() => {
+    const lap = arrangeCards(
+      projects.flatMap((project) => project.cards.map((kind, n) => ({project, kind, n: n + 1}))),
+    );
+    return [...lap.map((c) => ({...c, lap: 0})), ...lap.map((c) => ({...c, lap: 1}))];
+  }, []);
   const stageRef = useRef(null);
   const ringRef = useRef(null);
   const dialogRef = useRef(null);
   const heroRef = useRef(null);
   const openerRef = useRef(null);
-  const motionRef = useRef({angle: 0, vel: 0, R: 0, dragging: false, lastX: 0, moved: 0, hover: false, busy: false});
+  const motionRef = useRef({
+    angle: 0,
+    vel: 0,
+    R: 0,
+    dragging: false,
+    lastX: 0,
+    moved: 0,
+    hover: false,
+    busy: false,
+    onCard: null,
+  });
   const [open, setOpen] = useState(null);
+  const [category, setCategory] = useState('All');
+  const [peek, setPeek] = useState(null);
 
   // Lay the cards out in the ring and keep it spinning.
   useEffect(() => {
@@ -95,9 +111,9 @@ export function WorkRing() {
     const m = motionRef.current;
     const layout = () => {
       const w = stage.clientWidth;
-      m.R = w < 600 ? w * 0.34 : Math.min(w * 0.34, 520);
-      const cw = Math.round(Math.min(Math.max(m.R * 0.34, 90), 190));
-      const ch = Math.round(cw * 1.5);
+      m.R = w < 600 ? w * 0.36 : Math.min(w * 0.36, 540);
+      const cw = Math.round(Math.min(Math.max(m.R * 0.3, 80), 170));
+      const ch = Math.round(cw * 1.42);
       ring.querySelectorAll('.wr-card').forEach((el, i) => {
         Object.assign(el.style, {width: `${cw}px`, height: `${ch}px`, left: `${-cw / 2}px`, top: `${-ch / 2}px`});
         el.style.transform = `rotateY(${(i * 360) / cards.length}deg) translateZ(${m.R}px) rotateY(${SLOT}deg)`;
@@ -108,8 +124,8 @@ export function WorkRing() {
     let raf;
     const tick = () => {
       if (!m.dragging && !m.busy) {
-        m.vel *= 0.95;
-        m.angle += m.vel + (reducedMotion ? 0 : m.hover ? 0.02 : 0.06);
+        m.vel *= 0.92;
+        m.angle += m.vel + (reducedMotion || m.onCard ? 0 : m.hover ? 0.025 : 0.06);
       }
       ring.style.transform = `translateZ(${-m.R}px) rotateX(${TILT}deg) rotateY(${m.angle}deg)`;
       raf = requestAnimationFrame(tick);
@@ -182,6 +198,7 @@ export function WorkRing() {
       return;
     }
     m.busy = true;
+    setPeek(null);
     const lift = button.querySelector('.wr-lift');
     lift.style.transition = 'none';
     await lift.animate([{transform: 'translateY(-36px)'}, {transform: 'translateY(-120px) rotateY(40deg)'}], {
@@ -262,18 +279,57 @@ export function WorkRing() {
           e.currentTarget.classList.add('is-drag');
         }}
       >
-        <div ref={ringRef} className="wr-ring">
-          {cards.map((card) => (
+        <div className="wr-cats" role="group" aria-label="Show a category">
+          {['All', ...shownCategories].map((c) => (
             <button
-              key={`${card.project.id}-${card.n}`}
+              key={c}
               type="button"
-              className="wr-card"
+              aria-pressed={category === c}
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={() => setCategory(c)}
+            >
+              {c}
+              <sup>{c === 'All' ? projects.length : projects.filter((p) => p.tags?.includes(c)).length}</sup>
+            </button>
+          ))}
+        </div>
+        <div
+          ref={ringRef}
+          className="wr-ring"
+          onPointerOver={(e) => {
+            const m = motionRef.current;
+            const el = e.target.closest('.wr-card');
+            if (!el || el === m.onCard || m.dragging || m.busy) return;
+            m.onCard?.classList.remove('is-on');
+            m.onCard = el;
+            el.classList.add('is-on');
+            setPeek(cards[Number(el.dataset.i)].project);
+          }}
+          onPointerOut={(e) => {
+            const m = motionRef.current;
+            const el = e.target.closest('.wr-card');
+            if (!el || el.contains(e.relatedTarget)) return;
+            el.classList.remove('is-on');
+            if (m.onCard === el) m.onCard = null;
+            setPeek(null);
+          }}
+        >
+          {cards.map((card, i) => (
+            <button
+              key={`${card.project.id}-${card.n}-${card.lap}`}
+              type="button"
+              data-i={i}
+              tabIndex={card.lap ? -1 : undefined}
+              className={`wr-card${
+                category === 'All' ? '' : card.project.tags?.includes(category) ? ' is-in' : ' is-out'
+              }`}
               aria-label={`Open ${card.project.name}`}
               onClick={(e) => {
                 if (motionRef.current.moved > 6 || motionRef.current.busy) return;
                 openCard(e.currentTarget, card);
               }}
             >
+              <span className="wr-hit" />
               <span className="wr-lift">
                 <span className="wr-face">
                   <img src={cardSrc(card.project, card.n)} alt="" loading="lazy" width="400" height="600" />
@@ -284,6 +340,17 @@ export function WorkRing() {
               </span>
             </button>
           ))}
+        </div>
+        <div className={`wr-peek${peek ? ' is-shown' : ''}`} aria-hidden="true">
+          {peek && (
+            <>
+              <img src={pageSrc(peek, 1)} alt="" width="1280" height="720" />
+              <p>
+                {peek.name}
+                <small>{peek.category}</small>
+              </p>
+            </>
+          )}
         </div>
       </div>
       <p className="wr-hint">Drag to spin. Click a card to open the project.</p>

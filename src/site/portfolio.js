@@ -7,10 +7,14 @@
 //   2. Copy one project block below, change the words, and set `cards` and `pages`.
 // To update a project: edit its words here, or replace an image file with the same name.
 // To hide a project without deleting it: set `hidden: true`.
+// `tags` puts a project under the category buttons at the top right of the ring.
+// A category only shows once at least one visible project has it.
 //
 // `kind` on each card keeps look-alike cards apart in the ring, so two "aa" cards
 // or two "palette" cards never sit next to each other. Use one of:
 // logo, icon, photo, type, palette, aa, cards, app, tee, book, icons.
+
+export const categories = ['Websites', 'Brand Books', 'Apps', 'Commercials', 'Passion Projects'];
 
 const base = (folder) => `/assets/blue-dot/work/${folder}`;
 
@@ -22,6 +26,7 @@ export const portfolio = [
     client: 'David Lee',
     year: '2026',
     category: 'Brand Identity',
+    tags: ['Brand Books', 'Websites'],
     made: 'Logo, brand book, book cover, speaker website',
     text: [
       'A brand for David Lee, a debate champion who speaks to students, youth groups and teams.',
@@ -37,6 +42,7 @@ export const portfolio = [
     client: 'Eric Harris',
     year: '2026',
     category: 'Personal Brand',
+    tags: ['Websites', 'Brand Books'],
     made: 'Personal brand website, brand book',
     text: [
       'A personal brand for Eric Harris, founder of Canary MedTech.',
@@ -52,6 +58,7 @@ export const portfolio = [
     client: 'Tico’s Housekeeping',
     year: '2026',
     category: 'App and Brand',
+    tags: ['Apps', 'Brand Books'],
     made: 'Scheduling app, brand book',
     text: [
       'A custom scheduling app that plans each month of cleanings from client routines, for a family-run housekeeping business.',
@@ -71,6 +78,7 @@ export const portfolio = [
     client: 'Canary MedTech',
     year: '2026',
     category: 'Website and Systems',
+    tags: ['Websites'],
     made: 'Pre-order website, email newsletter, inventory system',
     text: ['A pre-order website, email newsletter and inventory system for Fold, the at-home wheelchair scale.'],
     credit:

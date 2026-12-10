@@ -23,6 +23,7 @@ The spinning Rolodex of project cards right under the "Voice receptionists, chat
    - `name`, `client`, `year`, `category`, `made`: the facts list on the case study
    - `text`: one or two short paragraphs
    - `pages`: how many page files there are
+   - `tags`: which category buttons it shows under (`Websites`, `Brand Books`, `Apps`, `Commercials`, `Passion Projects`)
    - `cards`: one kind per card file, in order (`logo`, `icon`, `photo`, `type`, `palette`, `aa`, `cards`, `app`, `tee`, `book`, `icons`)
 5. Push. The ring re-orders itself.
 
@@ -40,7 +41,8 @@ The spinning Rolodex of project cards right under the "Voice receptionists, chat
 
 ## Behavior Notes
 
-- Drag spins the ring. Hover slows it and lifts a card.
+- Drag spins the ring. Hovering a card stops the ring, lifts only that card and shows its project in the bottom right corner.
+- The category buttons at the top right bring that category's cards forward and sink the rest. A category only appears once a visible project is tagged with it.
 - The project names under the ring open the same case studies without the animation (keyboard and screen reader path).
 - Reduced motion: no spin, no flight. The case study opens straight away.
 - Escape or Close shuts the dialog and puts focus back on the card or name that opened it.

@@ -29,15 +29,35 @@
   cursor: pointer;
   transform-style: preserve-3d;
 }
+.wr-hit {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+}
 .wr-lift {
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
-  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+  transition:
+    transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.55s ease,
+    filter 0.55s ease;
 }
-.wr-card:hover .wr-lift,
+.wr-card.is-in .wr-lift {
+  transform: translateY(-22px);
+}
+.wr-card.is-out .wr-lift {
+  transform: translateY(46px) scale(0.92);
+  opacity: 0.1;
+  filter: grayscale(1);
+}
+.wr-card.is-out .wr-hit {
+  pointer-events: none;
+}
+.wr-card.is-on .wr-lift,
 .wr-card:focus-visible .wr-lift {
-  transform: translateY(-36px);
+  transform: translateY(-40px);
 }
 .wr-card:focus-visible {
   outline: none;
@@ -53,7 +73,8 @@
   overflow: hidden;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
+  -webkit-mask-image: linear-gradient(180deg, #000 62%, rgba(0, 0, 0, 0.08));
+  mask-image: linear-gradient(180deg, #000 62%, rgba(0, 0, 0, 0.08));
 }
 .wr-back {
   transform: rotateY(180deg);
@@ -94,6 +115,88 @@
 .wr-list button:hover,
 .wr-list button:focus-visible {
   border-color: var(--text);
+}
+
+/* Category legend, top right */
+.wr-cats {
+  position: absolute;
+  top: 12px;
+  right: max(5vw, 16px);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+.wr-cats button {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+.wr-cats sup {
+  font-size: 11px;
+  opacity: 0.7;
+}
+.wr-cats button:hover,
+.wr-cats button[aria-pressed='true'] {
+  color: var(--text);
+}
+.wr-cats button[aria-pressed='true']::before {
+  content: '';
+  align-self: center;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mark-blue);
+}
+
+/* Hover preview, bottom right */
+.wr-peek {
+  position: absolute;
+  right: max(5vw, 16px);
+  bottom: 16px;
+  z-index: 3;
+  width: min(260px, 40vw);
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+  pointer-events: none;
+}
+.wr-peek.is-shown {
+  opacity: 1;
+  transform: none;
+}
+.wr-peek img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+.wr-peek p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.wr-peek small {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
 }
 
 /* The card while it flies out and flips open */
@@ -234,6 +337,11 @@
   color: var(--muted);
   font-size: 14px;
   font-weight: 400;
+}
+@media (max-width: 600px) {
+  .wr-peek {
+    display: none;
+  }
 }
 @media (max-width: 700px) {
   .wr-head {
