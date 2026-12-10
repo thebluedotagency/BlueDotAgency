@@ -2,11 +2,13 @@
 //
 // To add a project:
 //   1. Make a folder in public/assets/blue-dot/work/<folder>/ with:
-//      - card-1.webp, card-2.webp, ... landscape poster cards, 600 x 400 (card-1 is the corner preview)
-//      - page-1.webp, page-2.webp, ... case study pages, 1280 x 720 (page-1 is the hero)
+//      - card-1.webp, card-2.webp, card-3.webp: landscape cards, 600 x 400
+//      - poster.webp: 1280 x 720, the corner preview and the hero at the top of the case study
+//      - page-2.webp, page-3.webp, ...: case study pages, 1280 x 720 (there is no page-1)
 //   2. Copy one project block below, change the words, and set `cards` and `pages`.
 // To update a project: edit its words here, or replace an image file with the same name.
 // To hide a project without deleting it: set `hidden: true`.
+// `video: true` plays film.mp4 from the project folder as the first block on the case study.
 // `tags` puts a project under the category buttons at the top right of the ring.
 // A category only shows once at least one visible project has it.
 //
@@ -14,48 +16,55 @@
 // or two "palette" cards never sit next to each other. Use one of:
 // logo, icon, photo, type, palette, aa, cards, app, tee, book, icons.
 
-export const categories = ['Websites', 'Brand Books', 'Apps', 'Commercials', 'Passion Projects'];
+// Names and words describe what Blue Dot built. Never the client's name.
+
+export const categories = [
+  'Websites',
+  'Brand Books',
+  'Apps',
+  'Commercials',
+  'Email Campaigns',
+  'AI Video',
+  'Passion Projects',
+];
 
 const base = (folder) => `/assets/blue-dot/work/${folder}`;
 
 export const portfolio = [
   {
-    id: 'david-speaks',
+    id: 'speaker-brand',
     folder: 'david',
-    name: 'David Speaks',
-    client: 'David Lee',
+    name: 'Speaker Brand',
     year: '2026',
     category: 'Brand Identity',
     tags: ['Brand Books', 'Websites'],
     made: 'Logo, brand book, book cover, speaker website',
     text: [
-      'A brand for David Lee, a debate champion who speaks to students, youth groups and teams.',
-      'The logo stacks his name like a marquee, with a green quote mark for the moment right before someone speaks. The brand book covers the logo, colors, type, his book cover and how it all looks on stage, posters and social.',
+      'A brand for a debate champion who speaks to students, youth groups and teams.',
+      'The logo stacks the name like a marquee, with a green quote mark for the moment right before someone speaks. The brand book covers the logo, colors, type, a book cover and how it all looks on stage, posters and social.',
     ],
     pages: 17,
-    cards: ['logo', 'photo', 'book', 'type', 'palette', 'app'],
+    cards: ['app', 'palette', 'logo'],
   },
   {
-    id: 'eric-harris',
+    id: 'founder-brand',
     folder: 'eric',
-    name: 'Eric Harris',
-    client: 'Eric Harris',
+    name: 'Founder Brand',
     year: '2026',
     category: 'Personal Brand',
     tags: ['Websites', 'Brand Books'],
     made: 'Personal brand website, brand book',
     text: [
-      'A personal brand for Eric Harris, founder of Canary MedTech.',
-      'Black and white, with heavy magazine-cover type around his EH monogram, where the E and the H share one crossbar. The brand book turns the website’s look into rules for cards, talks and social.',
+      'A personal brand for the founder of a medical tech company.',
+      'Black and white, with heavy magazine-cover type around a monogram where the E and the H share one crossbar. The brand book turns the website’s look into rules for cards, talks and social.',
     ],
     pages: 15,
-    cards: ['icon', 'photo', 'type', 'logo', 'aa', 'cards'],
+    cards: ['logo', 'photo', 'cards'],
   },
   {
-    id: 'ticos',
+    id: 'housekeeping-app',
     folder: 'ticos',
-    name: 'Tico’s Housekeeping',
-    client: 'Tico’s Housekeeping',
+    name: 'Housekeeping App',
     year: '2026',
     category: 'App and Brand',
     tags: ['Apps', 'Brand Books'],
@@ -65,29 +74,109 @@ export const portfolio = [
       'The brand book keeps the app, uniforms, signs and cards in one forest green and cream look.',
     ],
     pages: 15,
-    cards: ['logo', 'icon', 'tee', 'palette', 'app', 'cards'],
+    cards: ['logo', 'icon', 'app'],
   },
   {
-    id: 'the-fold',
+    id: 'pre-order-website',
     folder: 'fold',
-    // Hidden until Eric Harris approves in writing. Canary's contract requires it.
-    // Its images are not in the repo yet, so nothing is public. Add them to
-    // public/assets/blue-dot/work/fold/ when he says yes, then delete `hidden`.
+    // Hidden until the client approves in writing. The contract requires it.
+    // Its images are not in the repo yet, so nothing is public.
     hidden: true,
-    name: 'The Fold',
-    client: 'Canary MedTech',
+    name: 'Pre-Order Website',
     year: '2026',
     category: 'Website and Systems',
     tags: ['Websites'],
     made: 'Pre-order website, email newsletter, inventory system',
-    text: ['A pre-order website, email newsletter and inventory system for Fold, the at-home wheelchair scale.'],
+    text: ['A pre-order website, email newsletter and inventory system for an at-home wheelchair scale.'],
     credit:
-      'Fold’s brand identity and brand book were created by Canary MedTech. Blue Dot built the website, newsletter and inventory system on top of it.',
+      'The product’s brand identity and brand book were made by the client’s team. Blue Dot built the website, newsletter and inventory system on top of it.',
     pages: 18,
-    cards: ['photo', 'logo', 'tee', 'photo', 'photo', 'palette'],
+    cards: ['photo', 'logo', 'tee'],
+  },
+  {
+    id: 'spirits-website',
+    folder: 'whiteout',
+    name: 'Spirits Website',
+    year: '2026',
+    category: 'Website',
+    tags: ['Websites'],
+    made: 'Brand website with age gate, product pages, store finder and scratch-off discount',
+    link: {label: 'Visit the site', href: 'https://whiteoutv2.vercel.app/'},
+    text: [
+      'A website for a tequila brand with a name you remember.',
+      'Floating cans and bottles open the page, then a scratch-off card gives a first-order discount. Shoppers find both drinks, a store finder, cocktail recipes and merch.',
+    ],
+    pages: 6,
+    cards: ['photo', 'app', 'type'],
+  },
+  {
+    id: 'product-commercial',
+    folder: 'foldfilm',
+    // Same client as the pre-order website: hidden until written approval.
+    hidden: true,
+    name: 'Product Commercial',
+    year: '2026',
+    category: 'Commercial',
+    tags: ['Commercials'],
+    made: '28 second product commercial',
+    text: [
+      'A 28 second look at an at-home wheelchair scale, made to show it in action.',
+      'The scale lights up under the chair, then shows up at home in the kitchen and the bedroom before it ends on the line: built for the person.',
+    ],
+    pages: 7,
+    cards: ['logo', 'photo', 'photo'],
+  },
+  {
+    id: 'email-flows',
+    folder: 'foldmail',
+    // Same client as the pre-order website: hidden until written approval.
+    hidden: true,
+    name: 'Email Flows',
+    year: '2026',
+    category: 'Email Campaign',
+    tags: ['Email Campaigns'],
+    made: '26 email flows',
+    text: [
+      '26 email flows for a product launch.',
+      'Shown here is the first email after someone buys: a thank-you from the team, the story behind the product and clear next steps, so new customers feel looked after until it ships.',
+    ],
+    credit: 'The product’s brand identity was made by the client’s team. Blue Dot designed and built the emails.',
+    pages: 6,
+    cards: ['type', 'photo', 'photo'],
+  },
+  {
+    id: 'ai-short-film',
+    folder: 'bachata',
+    name: 'AI Short Film',
+    year: '2026',
+    category: 'Made in Higgsfield',
+    tags: ['AI Video'],
+    made: 'AI short film, made in Higgsfield',
+    text: [
+      'A short dance film made with AI video in Higgsfield.',
+      'A dancer waits in the wings, rehearses with her partner in the studio, tapes her feet and takes the stage.',
+    ],
+    pages: 6,
+    cards: ['photo', 'photo', 'photo'],
+  },
+  {
+    id: 'blue-dot-commercial',
+    folder: 'bluedot',
+    name: 'Blue Dot',
+    year: '2026',
+    category: 'Brand Commercial',
+    tags: ['Commercials', 'AI Video'],
+    made: 'Animated brand commercial, made in Higgsfield',
+    text: [
+      'An animated commercial for The Blue Dot Agency, made with AI video in Higgsfield.',
+      'An owl and a rabbit pass a glowing gem between them as emails, phones and paperwork get handled, and it lands on the Blue Dot mark: Business Brain Builders.',
+    ],
+    pages: 6,
+    cards: ['logo', 'photo', 'icon'],
   },
 ];
 
 export const cardSrc = (project, n) => `${base(project.folder)}/card-${n}.webp`;
 export const pageSrc = (project, n) => `${base(project.folder)}/page-${n}.webp`;
 export const posterSrc = (project) => `${base(project.folder)}/poster.webp`;
+export const videoSrc = (project) => `${base(project.folder)}/film.mp4`;

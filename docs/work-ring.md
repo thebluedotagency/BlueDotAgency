@@ -15,18 +15,20 @@ The spinning Rolodex of project cards right under the "Voice receptionists, chat
 ## Add a Project
 
 1. Make a folder: `public/assets/blue-dot/work/<folder>/`.
-2. Add 6 cards as `card-1.webp` to `card-6.webp`. Landscape, 600 x 400. One subject on a flat brand color, no cut-off text.
-3. Add the case study pages as `page-1.webp`, `page-2.webp` and so on, 1280 x 720. `page-1` is the hero the card flips into.
-4. Add `poster.webp`, 1280 x 720. It shows in the lower right corner on hover. A cover-style poster of the brand: big name type behind the subject, no "brand book" text.
-5. In `src/site/portfolio.js`, copy a project block and change it:
-   - `id`: short, lowercase, with dashes (`queen-of-comfy`)
+2. Add 3 cards as `card-1.webp` to `card-3.webp`. Landscape, 600 x 400. One subject, no cut-off text, no "brand book" text.
+3. Add `poster.webp`, 1280 x 720. It is the corner preview on hover and the hero at the top of the case study. Logo or one strong frame, centered.
+4. Add the case study pages as `page-2.webp`, `page-3.webp` and so on, 1280 x 720. There is no `page-1`: the poster takes its place.
+5. For a film, add `film.mp4` and set `video: true`. It plays as the first block on the case study.
+6. In `src/site/portfolio.js`, copy a project block and change it:
+   - `id`: short, lowercase, with dashes (`spirits-website`)
    - `folder`: the folder name from step 1
-   - `name`, `client`, `year`, `category`, `made`: the facts list on the case study
-   - `text`: one or two short paragraphs
-   - `pages`: how many page files there are
-   - `tags`: which category buttons it shows under (`Websites`, `Brand Books`, `Apps`, `Commercials`, `Passion Projects`)
+   - `name`, `year`, `category`, `made`: the facts list on the case study. Name the thing you built, never the client.
+   - `text`: one or two short paragraphs, also without client names
+   - `link`: optional button, `{label: 'Visit the site', href: '...'}`
+   - `pages`: the number of the last page file
+   - `tags`: which category buttons it shows under (`Websites`, `Brand Books`, `Apps`, `Commercials`, `Email Campaigns`, `AI Video`, `Passion Projects`)
    - `cards`: one kind per card file, in order (`logo`, `icon`, `photo`, `type`, `palette`, `aa`, `cards`, `app`, `tee`, `book`, `icons`)
-6. Push. The ring re-orders itself.
+7. Push. The ring re-orders itself.
 
 ## Update a Project
 
@@ -37,7 +39,8 @@ The spinning Rolodex of project cards right under the "Voice receptionists, chat
 ## Rules
 
 - Real work only. Credit anything Blue Dot didn't make with `credit`.
-- **The Fold is hidden on purpose.** Canary's contract needs Eric Harris's written OK before their work is shown. Remove `hidden: true` only after that. Its image files are kept out of the repo until then, because anything in `public/` can be opened by URL even when hidden.
+- **No client names.** The page shows what Blue Dot built. Logos can appear, names in copy cannot.
+- **The three Fold projects are hidden on purpose** (pre-order website, product commercial, email flows). The client's contract needs written OK before their work is shown. Remove `hidden: true` only after that. Its image files are kept out of the repo until then, because anything in `public/` can be opened by URL even when hidden.
 - No em dashes in any copy.
 
 ## Behavior Notes

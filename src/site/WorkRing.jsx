@@ -1,6 +1,6 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {arrangeCards} from '../lib/ring-order.js';
-import {cardSrc, categories, pageSrc, portfolio, posterSrc} from './portfolio.js';
+import {cardSrc, categories, pageSrc, portfolio, posterSrc, videoSrc} from './portfolio.js';
 import './work-ring.css';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -28,8 +28,8 @@ function CaseStudy({project, onClose, heroRef}) {
         ref={heroRef}
         className="wr-hero"
         data-project={project.id}
-        src={pageSrc(project, 1)}
-        alt={`${project.name} brand book cover`}
+        src={posterSrc(project)}
+        alt={project.name}
         width="1280"
         height="720"
       />
@@ -41,10 +41,15 @@ function CaseStudy({project, onClose, heroRef}) {
               <p key={t}>{t}</p>
             ))}
             {project.credit && <p className="wr-credit">{project.credit}</p>}
+            {project.link && (
+              <p>
+                <a className="wr-go" href={project.link.href} target="_blank" rel="noopener noreferrer">
+                  {project.link.label} ↗
+                </a>
+              </p>
+            )}
           </div>
           <dl>
-            <dt>Client</dt>
-            <dd>{project.client}</dd>
             <dt>Year</dt>
             <dd>{project.year}</dd>
             <dt>Category</dt>
@@ -54,11 +59,24 @@ function CaseStudy({project, onClose, heroRef}) {
           </dl>
         </div>
         <div className="wr-pages">
+          {project.video && (
+            <video
+              src={videoSrc(project)}
+              poster={posterSrc(project)}
+              controls
+              playsInline
+              preload="metadata"
+              width="1280"
+              height="720"
+            >
+              <track kind="captions" />
+            </video>
+          )}
           {Array.from({length: project.pages - 1}, (_, n) => (
             <img
               key={n}
               src={pageSrc(project, n + 2)}
-              alt={`${project.name} brand book, page ${n + 2}`}
+              alt={`${project.name}, page ${n + 2}`}
               loading="lazy"
               width="1280"
               height="720"
@@ -108,7 +126,7 @@ export function WorkRing() {
     const m = motionRef.current;
     const layout = () => {
       const w = stage.clientWidth;
-      m.R = w < 600 ? w * 0.4 : Math.min(w * 0.36, 520);
+      m.R = w < 600 ? w * 0.4 : w < 1000 ? Math.min(w * 0.36, 520) : Math.min(w * 0.3, 440);
       const cw = Math.round(Math.min(Math.max(m.R * 0.4, 110), 230));
       const ch = Math.round(cw / 1.5);
       ring.querySelectorAll('.wr-card').forEach((el, i) => {
@@ -209,7 +227,7 @@ export function WorkRing() {
     veil.className = 'wr-veil';
     const fly = document.createElement('div');
     fly.className = 'wr-fly';
-    fly.innerHTML = `<div class="wr-fi"><img class="wr-fr" alt="" src="${cardSrc(card.project, card.n)}"><img class="wr-bk" alt="" src="${pageSrc(card.project, 1)}"></div>`;
+    fly.innerHTML = `<div class="wr-fi"><img class="wr-fr" alt="" src="${cardSrc(card.project, card.n)}"><img class="wr-bk" alt="" src="${posterSrc(card.project)}"></div>`;
     Object.assign(fly.style, start);
     document.body.append(veil, fly);
     lift.style.visibility = 'hidden';
