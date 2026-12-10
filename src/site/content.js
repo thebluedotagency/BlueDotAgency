@@ -155,13 +155,12 @@ export const toolIcons = {
 };
 
 export const aboutPage = {
-  label: 'Randy Gonzalez & Iris Tsui',
   left: ['Automation', 'King'],
   right: ['Brand', 'Queen'],
   intro: 'An engineer and a creative director building AI systems and brands for business owners.',
   randyNote: 'Randy: Engineer (not a vibe coder)',
   irisNote: 'Creative Director: Iris',
-  photoAlt: 'Randy Gonzalez and Iris Tsui, the founders of The Blue Dot Agency',
+  photoAlt: 'Randy and Iris, the founders of The Blue Dot Agency',
   story: [
     'Randy has been in software engineering for 10 years, working for tech giants such as Microsoft, Minecraft and International Game Technology.',
     'Iris has worked for Tesla, Burberry and Prada while also moonlighting in real estate enterprises.',

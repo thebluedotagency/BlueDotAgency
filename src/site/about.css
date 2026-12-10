@@ -23,15 +23,6 @@
 .ab-left {
   text-align: right;
 }
-.ab-label {
-  margin: 0 0 10px;
-  color: var(--text);
-  font:
-    400 clamp(18px, 1.8vw, 26px) / 1 Anton,
-    sans-serif;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
 .ab-big {
   margin: 0;
   color: var(--text);
@@ -99,30 +90,29 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-/* Randy sits on the left of the photo: note above, arrow curving down to his face. */
+/* Notes sit just outside the photo with a small arrow pointing in. */
 .ab-note-randy {
-  top: -86px;
-  left: -150px;
+  top: -62px;
+  left: -96px;
   transform: rotate(-5deg);
 }
 .ab-arrow-randy {
-  top: -44px;
-  left: 6%;
-  width: 46%;
-  aspect-ratio: 190 / 170;
+  top: -40px;
+  left: 30%;
+  width: 56px;
+  height: 45px;
 }
-/* Iris sits on the right: note below, arrow curving up to her. */
 .ab-note-iris {
-  right: -160px;
-  bottom: -80px;
+  right: -110px;
+  bottom: -66px;
   transform: rotate(-4deg);
   text-align: right;
 }
 .ab-arrow-iris {
-  top: 36%;
-  left: 62%;
-  width: 50%;
-  aspect-ratio: 170 / 300;
+  right: 30%;
+  bottom: -46px;
+  width: 56px;
+  height: 45px;
 }
 .ab-story {
   max-width: 720px;
@@ -163,16 +153,18 @@
     font-size: 23px;
   }
   .ab-note-randy {
-    top: -64px;
+    top: -58px;
     left: -2vw;
   }
   .ab-note-iris {
     right: -2vw;
-    bottom: -70px;
+    bottom: -62px;
+  }
+  .ab-arrow-randy {
+    left: 52%;
   }
   .ab-arrow-iris {
-    left: 58%;
-    width: 44%;
+    right: 52%;
   }
   .ab-hi {
     left: -26px;

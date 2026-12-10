@@ -4,21 +4,21 @@ import {aboutPage as a, bookingUrl} from './content.js';
 import {Button} from './Layout.jsx';
 import './about.css';
 
-// Hand-drawn arrows from each note to the person it names.
+// Small hand-drawn arrows from each note toward the photo.
 function RandyArrow() {
   return (
-    <svg className="ab-arrow ab-arrow-randy" viewBox="0 0 190 170" aria-hidden="true">
-      <path d="M10 12 C 90 -2, 158 40, 172 148" />
-      <path d="M158 132 L 172 152 L 184 130" />
+    <svg className="ab-arrow ab-arrow-randy" viewBox="0 0 60 48" aria-hidden="true">
+      <path d="M6 8 C 26 4, 44 14, 50 38" />
+      <path d="M42 30 L 50 40 L 56 28" />
     </svg>
   );
 }
 
 function IrisArrow() {
   return (
-    <svg className="ab-arrow ab-arrow-iris" viewBox="0 0 170 300" aria-hidden="true">
-      <path d="M150 288 C 162 196, 112 62, 24 16" />
-      <path d="M44 8 L 22 15 L 32 36" />
+    <svg className="ab-arrow ab-arrow-iris" viewBox="0 0 60 48" aria-hidden="true">
+      <path d="M54 40 C 34 44, 16 34, 10 10" />
+      <path d="M4 20 L 10 8 L 18 18" />
     </svg>
   );
 }
@@ -31,7 +31,6 @@ export function About() {
           The Automation King and Brand Queen
         </h1>
         <div className="ab-side ab-left" aria-hidden="true">
-          <p className="ab-label">{a.label}</p>
           <p className="ab-big">
             {a.left[0]}
             <br />

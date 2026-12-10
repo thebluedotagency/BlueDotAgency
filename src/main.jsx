@@ -17,7 +17,7 @@ const pages = {
   },
   '/about': {
     title: 'About | The Blue Dot Agency',
-    description: 'Meet Randy Gonzalez and Iris Tsui, the Automation King and Brand Queen behind The Blue Dot Agency.',
+    description: 'Meet Randy and Iris, the Automation King and Brand Queen behind The Blue Dot Agency.',
   },
   '/privacy-policy': {
     title: 'Privacy Policy | The Blue Dot Agency',
