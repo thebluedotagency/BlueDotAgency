@@ -155,13 +155,13 @@ export const portfolio = [
     year: '2026',
     category: 'Made in Higgsfield',
     tags: ['AI Video'],
-    made: 'AI short film, 21 scenes, made in Higgsfield',
+    made: 'AI short film, 20 scenes, made in Higgsfield',
     text: [
       'A woman’s journey to becoming a dancer. The story captures her first moment hearing the music, training through injury and falling in love.',
       'This unfinished chronicle is looking for an SFX designer to bring it to life.',
     ],
     pages: 1,
-    scenes: 21,
+    scenes: 20,
     cards: ['photo', 'photo', 'photo'],
   },
   {
