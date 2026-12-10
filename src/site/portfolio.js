@@ -113,8 +113,10 @@ export const portfolio = [
     id: 'product-commercial',
     folder: 'foldfilm',
     // Same client as the pre-order website: hidden until written approval.
+    // Its film.mp4 (fold-story-inter.mp4 on the 4TB drive) goes in with the images.
     hidden: true,
     name: 'Product Commercial',
+    video: true,
     year: '2026',
     category: 'Commercial',
     tags: ['Commercials'],
