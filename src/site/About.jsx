@@ -39,7 +39,7 @@ function WhyVideo() {
         />
       ) : (
         <button type="button" className="ab-video-cover" onClick={() => setOn(true)}>
-          <img src={`https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`} alt="" loading="lazy" />
+          <img src="/assets/blue-dot/about/earth.webp" alt="" loading="lazy" />
           <span className="ab-play" aria-hidden="true" />
           <span className="ab-sr">Play {v.title}</span>
         </button>
