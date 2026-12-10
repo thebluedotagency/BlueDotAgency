@@ -163,6 +163,16 @@ export function WorkRing() {
         Object.assign(el.style, {width: `${cw}px`, height: `${ch}px`, left: `${-cw / 2}px`, top: `${-ch / 2}px`});
         el.style.transform = `rotateY(${(i * 360) / cards.length}deg) translateZ(${m.R}px) rotateY(${SLOT}deg)`;
       });
+      // Keep the Portfolio button just above the top edge of the ring.
+      requestAnimationFrame(() => {
+        const s = stage.getBoundingClientRect();
+        let top = Infinity;
+        ring.querySelectorAll('.wr-face').forEach((f) => {
+          const r = f.getBoundingClientRect();
+          if (r.height) top = Math.min(top, r.top - s.top);
+        });
+        if (catsRef.current && top !== Infinity) catsRef.current.style.top = `${Math.max(8, Math.round(top - 64))}px`;
+      });
     };
     const ro = new ResizeObserver(layout);
     ro.observe(stage);
@@ -307,10 +317,7 @@ export function WorkRing() {
   };
 
   return (
-    <section className="bd-section wr" aria-labelledby="wr-heading">
-      <h2 id="wr-heading" className="bd-wrap">
-        Brands We’ve Built.
-      </h2>
+    <section className="bd-section wr" aria-label="Portfolio">
       <div
         ref={stageRef}
         className="wr-stage"
