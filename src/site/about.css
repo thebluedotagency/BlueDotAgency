@@ -147,6 +147,51 @@
 .ab-story .bd-button {
   margin-top: 16px;
 }
+.ab-ticker {
+  overflow: hidden;
+  margin: 0 0 110px;
+  padding: 22px 0;
+  border-block: 1px solid rgba(255, 255, 255, 0.12);
+  background: #050505;
+}
+.ab-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ab-ticker 38s linear infinite;
+}
+.ab-ticker-set {
+  display: flex;
+  flex: none;
+}
+.ab-ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 34px;
+  padding-right: 34px;
+  color: var(--text);
+  font:
+    400 clamp(28px, 3.4vw, 44px) / 1 Anton,
+    sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ab-ticker-item i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--mark-blue);
+}
+@keyframes ab-ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab-ticker-track {
+    animation: none;
+  }
+}
 .ab-why {
   max-width: 720px;
   padding-bottom: 160px;

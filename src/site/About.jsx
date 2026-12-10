@@ -64,6 +64,20 @@ export function About() {
         <p>{a.dream}</p>
         <Button href={bookingUrl}>Book a Call</Button>
       </section>
+      <div className="ab-ticker" aria-hidden="true">
+        <div className="ab-ticker-track">
+          {[0, 1].map((copy) => (
+            <span key={copy} className="ab-ticker-set">
+              {a.ticker.map((t) => (
+                <span key={t} className="ab-ticker-item">
+                  {t}
+                  <i />
+                </span>
+              ))}
+            </span>
+          ))}
+        </div>
+      </div>
       <section className="ab-why bd-wrap" aria-labelledby="ab-why-title">
         <h2 id="ab-why-title">{a.whyTitle}</h2>
         {a.why.map((t) => (
