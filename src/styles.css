@@ -538,16 +538,11 @@ summary:focus-visible {
   font-size: 12px;
 }
 .privacy-control {
-  position: fixed;
-  z-index: 90;
-  left: 16px;
-  bottom: 16px;
-  padding: 8px 12px;
-  border: 1px solid var(--line);
-  border-radius: 50px;
-  background: rgba(17, 17, 17, 0.9);
-  color: #bbb;
-  font-size: 11px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
   cursor: pointer;
 }
 .privacy-control:hover {
@@ -559,10 +554,6 @@ summary:focus-visible {
   }
   .consent > div > div {
     display: grid;
-  }
-  .privacy-control {
-    left: 10px;
-    bottom: 10px;
   }
 }
 
