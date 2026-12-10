@@ -157,6 +157,7 @@ export const toolIcons = {
 export const aboutPage = {
   left: ['Automation', 'King'],
   right: ['Brand', 'Queen'],
+  tagline: 'Luxury Automations and Branding House',
   intro: 'An engineer and a creative director building AI systems and brands for business owners.',
   randyNote: 'Randy: Engineer (not a vibe coder)',
   irisNote: 'Creative Director: Iris',
@@ -168,15 +169,6 @@ export const aboutPage = {
     'There is a massive wave of new technology coming, and this duo is here to help people get ready for it.',
   ],
   moat: 'Blue Dot is your digital moat around your business.',
-  ticker: [
-    'AI Automation',
-    'Brand Identity',
-    'Voice Receptionists',
-    'Visual Identity',
-    'Chatbots',
-    'Web Design',
-    'CRM and Booking',
-  ],
   whyTitle: 'Why the Name Blue Dot',
   why: [
     'We are all on one planet. Looking at how fragile it is fills us with a sense of wonder at the opportunity in front of us.',

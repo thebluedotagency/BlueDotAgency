@@ -1,3 +1,4 @@
+import {useEffect, useRef, useState} from 'react';
 import '@fontsource/anton/latin-400.css';
 import '@fontsource/caveat/latin-600.css';
 import {aboutPage as a, bookingUrl} from './content.js';
@@ -24,6 +25,28 @@ function IrisArrow() {
 }
 
 export function About() {
+  const ruleRef = useRef(null);
+  const [ruleIn, setRuleIn] = useState(false);
+  // Draw the divider line once it scrolls into view.
+  useEffect(() => {
+    const el = ruleRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setRuleIn(true);
+      return undefined;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setRuleIn(true);
+          io.disconnect();
+        }
+      },
+      {rootMargin: '0px 0px -15% 0px'},
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <>
       <section className="ab-hero" aria-labelledby="ab-title">
@@ -53,6 +76,7 @@ export function About() {
             <br />
             {a.right[1]}
           </p>
+          <p className="ab-tag">{a.tagline}</p>
           <p className="ab-intro">{a.intro}</p>
         </div>
       </section>
@@ -64,19 +88,8 @@ export function About() {
         <p>{a.dream}</p>
         <Button href={bookingUrl}>Book a Call</Button>
       </section>
-      <div className="ab-ticker" aria-hidden="true">
-        <div className="ab-ticker-track">
-          {[0, 1].map((copy) => (
-            <span key={copy} className="ab-ticker-set">
-              {a.ticker.map((t) => (
-                <span key={t} className="ab-ticker-item">
-                  {t}
-                  <i />
-                </span>
-              ))}
-            </span>
-          ))}
-        </div>
+      <div ref={ruleRef} className="ab-rule bd-wrap" aria-hidden="true">
+        <span className={ruleIn ? 'ab-rule-line is-in' : 'ab-rule-line'} />
       </div>
       <section className="ab-why bd-wrap" aria-labelledby="ab-why-title">
         <h2 id="ab-why-title">{a.whyTitle}</h2>
