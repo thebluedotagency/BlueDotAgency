@@ -128,7 +128,26 @@ export function WorkRing() {
   });
   const [open, setOpen] = useState(null);
   const [category, setCategory] = useState('All');
+  const [catsOpen, setCatsOpen] = useState(false);
+  const catsRef = useRef(null);
   const [peek, setPeek] = useState(null);
+
+  // Close the Portfolio menu on Escape or a click outside it.
+  useEffect(() => {
+    if (!catsOpen) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setCatsOpen(false);
+    };
+    const onClick = (e) => {
+      if (!catsRef.current?.contains(e.target)) setCatsOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('click', onClick);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('click', onClick);
+    };
+  }, [catsOpen]);
 
   // Lay the cards out in the ring and keep it spinning.
   useEffect(() => {
@@ -305,19 +324,36 @@ export function WorkRing() {
           e.currentTarget.classList.add('is-drag');
         }}
       >
-        <div className="wr-cats" role="group" aria-label="Show a category">
-          {['All', ...shownCategories].map((c) => (
-            <button
-              key={c}
-              type="button"
-              aria-pressed={category === c}
-              onPointerDown={(e) => e.stopPropagation()}
-              onClick={() => setCategory(c)}
-            >
-              {c}
-              <sup>{c === 'All' ? projects.length : projects.filter((p) => p.tags?.includes(c)).length}</sup>
-            </button>
-          ))}
+        <div
+          ref={catsRef}
+          className={catsOpen ? 'wr-cats is-open' : 'wr-cats'}
+          onPointerDown={(e) => e.stopPropagation()}
+        >
+          <button
+            type="button"
+            className="wr-cta"
+            aria-expanded={catsOpen}
+            aria-controls="wr-cat-list"
+            onClick={() => setCatsOpen((o) => !o)}
+          >
+            Portfolio
+            <span className="wr-chev" aria-hidden="true" />
+          </button>
+          <div id="wr-cat-list" className="wr-cat-list" role="group" aria-label="Show a category">
+            {['All', ...shownCategories].map((c, i) => (
+              <button
+                key={c}
+                type="button"
+                style={{'--i': i}}
+                tabIndex={catsOpen ? 0 : -1}
+                aria-pressed={category === c}
+                onClick={() => setCategory(c)}
+              >
+                {c}
+                <sup>{c === 'All' ? projects.length : projects.filter((p) => p.tags?.includes(c)).length}</sup>
+              </button>
+            ))}
+          </div>
         </div>
         <div
           ref={ringRef}
@@ -378,22 +414,6 @@ export function WorkRing() {
           )}
         </div>
       </div>
-      <p className="wr-hint">Drag to spin. Click a card to open the project.</p>
-      <ul className="wr-list">
-        {projects.map((p) => (
-          <li key={p.id}>
-            <button
-              type="button"
-              onClick={(e) => {
-                openerRef.current = e.currentTarget;
-                showDialog(p);
-              }}
-            >
-              {p.name}
-            </button>
-          </li>
-        ))}
-      </ul>
       <dialog
         ref={dialogRef}
         className="wr-dialog"
