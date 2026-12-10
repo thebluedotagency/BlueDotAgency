@@ -135,6 +135,9 @@
     border-color 0.5s ease,
     box-shadow 0.5s ease;
 }
+.wr-cta:focus:not(:focus-visible) {
+  outline: none;
+}
 .wr-cta:focus-visible {
   outline: 2px solid var(--mark-blue);
   outline-offset: 3px;
@@ -166,7 +169,7 @@
   max-width: 0;
   max-height: 42px;
   overflow: hidden;
-  transition: max-width 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: max-width 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .wr-cats.is-open .wr-cat-list {
   max-width: 980px;
@@ -174,7 +177,7 @@
 }
 .wr-cat-list button {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 6px;
   min-height: 36px;
   padding: 0 2px;
@@ -196,7 +199,7 @@
 .wr-cats.is-open .wr-cat-list button {
   opacity: 1;
   transform: none;
-  transition-delay: calc(var(--i) * 45ms + 120ms);
+  transition-delay: calc(var(--i) * 110ms + 200ms);
 }
 .wr-cat-list sup {
   font-size: 11px;

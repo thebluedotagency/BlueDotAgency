@@ -171,7 +171,7 @@ export function WorkRing() {
           const r = f.getBoundingClientRect();
           if (r.height) top = Math.min(top, r.top - s.top);
         });
-        if (catsRef.current && top !== Infinity) catsRef.current.style.top = `${Math.max(8, Math.round(top - 64))}px`;
+        if (catsRef.current && top !== Infinity) catsRef.current.style.top = `${Math.max(8, Math.round(top - 104))}px`;
       });
     };
     const ro = new ResizeObserver(layout);
