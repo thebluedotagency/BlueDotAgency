@@ -155,16 +155,19 @@ export const toolIcons = {
 };
 
 export const aboutPage = {
-  tag: 'About',
-  title: 'The Automation King and Brand Queen',
+  label: 'Randy Gonzalez & Iris Tsui',
+  left: ['Automation', 'King'],
+  right: ['Brand', 'Queen'],
+  intro: 'An engineer and a creative director building AI systems and brands for business owners.',
+  randyNote: 'Randy: Engineer (not a vibe coder)',
+  irisNote: 'Creative Director: Iris',
   photoAlt: 'Randy Gonzalez and Iris Tsui, the founders of The Blue Dot Agency',
-  caption: 'Randy Gonzalez and Iris Tsui',
-  people: [
+  story: [
     'Randy has been in software engineering for 10 years, working for tech giants such as Microsoft, Minecraft and International Game Technology.',
     'Iris has worked for Tesla, Burberry and Prada while also moonlighting in real estate enterprises.',
+    'Together, they followed their passion for learning what this AI era can do on a practical level.',
+    'There is a massive wave of new technology coming, and we are building with urgency to teach people how to get ready for it.',
   ],
-  together: 'Together, they followed their passion for learning what this AI era can do on a practical level.',
-  wave: 'There is a massive wave of new technology coming, and we are building with urgency to teach people how to get ready for it.',
   moat: 'Blue Dot is your digital moat around your business.',
   dream:
     'Our dream is to build an empire that supports ethical AI adoption and growth, and to grow a community of future-minded juggernaut brands.',

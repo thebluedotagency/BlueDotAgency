@@ -321,52 +321,6 @@ summary:focus-visible {
 .bd-page h1 {
   margin-bottom: 44px;
 }
-.bd-founders {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(32px, 5vw, 72px);
-  align-items: start;
-}
-.bd-founders-photo {
-  margin: 0;
-}
-.bd-founders-photo img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 20px;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
-}
-.bd-founders-photo figcaption {
-  margin-top: 12px;
-  color: var(--muted);
-  font-size: 14px;
-}
-.bd-founders-copy p {
-  max-width: 60ch;
-  margin: 0 0 18px;
-  color: var(--muted);
-  font-size: 18px;
-  line-height: 1.6;
-}
-.bd-founders-copy .bd-tag {
-  margin-bottom: 16px;
-}
-.bd-founders-copy .bd-founders-moat {
-  margin: 28px 0;
-  color: var(--text);
-  font-size: clamp(24px, 3vw, 34px);
-  font-weight: 600;
-  line-height: 1.2;
-}
-.bd-founders-copy .bd-button {
-  margin-top: 12px;
-}
-@media (max-width: 800px) {
-  .bd-founders {
-    grid-template-columns: 1fr;
-  }
-}
 .bd-contact-rows {
   display: grid;
   gap: 2px;

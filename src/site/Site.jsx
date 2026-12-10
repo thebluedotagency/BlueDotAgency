@@ -1,4 +1,5 @@
-import {aboutPage, bookingUrl, email} from './content.js';
+import {bookingUrl, email} from './content.js';
+import {About} from './About.jsx';
 import {Button, Shell} from './Layout.jsx';
 import {Home} from './Home.jsx';
 
@@ -20,29 +21,6 @@ function Contact() {
           <strong>Prefer to talk?</strong>
           <span>Book a Call</span>
         </a>
-      </div>
-    </section>
-  );
-}
-
-function About() {
-  return (
-    <section className="bd-page bd-wrap bd-founders" aria-labelledby="founders-title">
-      <figure className="bd-founders-photo">
-        <img src="/assets/blue-dot/about/founders.webp" alt={aboutPage.photoAlt} width="1000" height="1400" />
-        <figcaption>{aboutPage.caption}</figcaption>
-      </figure>
-      <div className="bd-founders-copy">
-        <p className="bd-tag blue">{aboutPage.tag}</p>
-        <h1 id="founders-title">{aboutPage.title}</h1>
-        {aboutPage.people.map((t) => (
-          <p key={t}>{t}</p>
-        ))}
-        <p>{aboutPage.together}</p>
-        <p>{aboutPage.wave}</p>
-        <p className="bd-founders-moat">{aboutPage.moat}</p>
-        <p>{aboutPage.dream}</p>
-        <Button href={bookingUrl}>Book a Call</Button>
       </div>
     </section>
   );
