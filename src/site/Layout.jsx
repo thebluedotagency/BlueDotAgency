@@ -5,6 +5,7 @@ import {bookingUrl, newsletterUrl, socials} from './content.js';
 const navLinks = [
   ['Home', '/'],
   ['Work', '/#work'],
+  ['About', '/about'],
   ['Book a Call', bookingUrl],
   ['Contact', '/contact'],
 ];
@@ -115,6 +116,7 @@ export function Footer() {
             <strong>Pages</strong>
             <a href="/">Home</a>
             <a href="/#work">Work</a>
+            <a href="/about">About</a>
             <a href="/contact">Contact</a>
           </div>
           <div>

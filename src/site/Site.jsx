@@ -1,4 +1,4 @@
-import {bookingUrl, email} from './content.js';
+import {aboutPage, bookingUrl, email} from './content.js';
 import {Button, Shell} from './Layout.jsx';
 import {Home} from './Home.jsx';
 
@@ -25,6 +25,29 @@ function Contact() {
   );
 }
 
+function About() {
+  return (
+    <section className="bd-page bd-wrap bd-founders" aria-labelledby="founders-title">
+      <figure className="bd-founders-photo">
+        <img src="/assets/blue-dot/about/founders.webp" alt={aboutPage.photoAlt} width="1000" height="1400" />
+        <figcaption>{aboutPage.caption}</figcaption>
+      </figure>
+      <div className="bd-founders-copy">
+        <p className="bd-tag blue">{aboutPage.tag}</p>
+        <h1 id="founders-title">{aboutPage.title}</h1>
+        {aboutPage.people.map((t) => (
+          <p key={t}>{t}</p>
+        ))}
+        <p>{aboutPage.together}</p>
+        <p>{aboutPage.wave}</p>
+        <p className="bd-founders-moat">{aboutPage.moat}</p>
+        <p>{aboutPage.dream}</p>
+        <Button href={bookingUrl}>Book a Call</Button>
+      </div>
+    </section>
+  );
+}
+
 function NotFound() {
   return (
     <section className="bd-page bd-wrap">
@@ -36,5 +59,9 @@ function NotFound() {
 }
 
 export function Site({path}) {
-  return <Shell>{path === '/' ? <Home /> : path === '/contact' ? <Contact /> : <NotFound />}</Shell>;
+  return (
+    <Shell>
+      {path === '/' ? <Home /> : path === '/contact' ? <Contact /> : path === '/about' ? <About /> : <NotFound />}
+    </Shell>
+  );
 }
