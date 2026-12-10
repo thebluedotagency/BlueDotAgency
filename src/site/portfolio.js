@@ -2,7 +2,7 @@
 //
 // To add a project:
 //   1. Make a folder in public/assets/blue-dot/work/<folder>/ with:
-//      - card-1.webp, card-2.webp, ... portrait cards, 400 x 600
+//      - card-1.webp, card-2.webp, ... landscape poster cards, 600 x 400 (card-1 is the corner preview)
 //      - page-1.webp, page-2.webp, ... case study pages, 1280 x 720 (page-1 is the hero)
 //   2. Copy one project block below, change the words, and set `cards` and `pages`.
 // To update a project: edit its words here, or replace an image file with the same name.
@@ -33,7 +33,7 @@ export const portfolio = [
       'The logo stacks his name like a marquee, with a green quote mark for the moment right before someone speaks. The brand book covers the logo, colors, type, his book cover and how it all looks on stage, posters and social.',
     ],
     pages: 17,
-    cards: ['logo', 'icon', 'photo', 'book', 'type', 'photo', 'palette', 'aa', 'cards', 'app'],
+    cards: ['logo', 'photo', 'book', 'type', 'palette', 'app'],
   },
   {
     id: 'eric-harris',
@@ -49,7 +49,7 @@ export const portfolio = [
       'Black and white, with heavy magazine-cover type around his EH monogram, where the E and the H share one crossbar. The brand book turns the website’s look into rules for cards, talks and social.',
     ],
     pages: 15,
-    cards: ['icon', 'photo', 'type', 'logo', 'palette', 'aa', 'cards', 'icon', 'type', 'icon'],
+    cards: ['icon', 'photo', 'type', 'logo', 'aa', 'cards'],
   },
   {
     id: 'ticos',
@@ -65,7 +65,7 @@ export const portfolio = [
       'The brand book keeps the app, uniforms, signs and cards in one forest green and cream look.',
     ],
     pages: 15,
-    cards: ['logo', 'icon', 'icon', 'tee', 'palette', 'aa', 'app', 'logo', 'cards', 'icon'],
+    cards: ['logo', 'icon', 'tee', 'palette', 'app', 'cards'],
   },
   {
     id: 'the-fold',
@@ -84,7 +84,7 @@ export const portfolio = [
     credit:
       'Fold’s brand identity and brand book were created by Canary MedTech. Blue Dot built the website, newsletter and inventory system on top of it.',
     pages: 18,
-    cards: ['photo', 'logo', 'photo', 'tee', 'photo', 'photo', 'photo', 'palette', 'icons', 'photo'],
+    cards: ['photo', 'logo', 'tee', 'photo', 'photo', 'palette'],
   },
 ];
 

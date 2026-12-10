@@ -77,13 +77,10 @@ function CaseStudy({project, onClose, heroRef}) {
 }
 
 export function WorkRing() {
-  // Two laps of the same order keep the ring dense; the seam still follows the no-repeat rule.
-  const cards = useMemo(() => {
-    const lap = arrangeCards(
-      projects.flatMap((project) => project.cards.map((kind, n) => ({project, kind, n: n + 1}))),
-    );
-    return [...lap.map((c) => ({...c, lap: 0})), ...lap.map((c) => ({...c, lap: 1}))];
-  }, []);
+  const cards = useMemo(
+    () => arrangeCards(projects.flatMap((project) => project.cards.map((kind, n) => ({project, kind, n: n + 1})))),
+    [],
+  );
   const stageRef = useRef(null);
   const ringRef = useRef(null);
   const dialogRef = useRef(null);
@@ -111,9 +108,9 @@ export function WorkRing() {
     const m = motionRef.current;
     const layout = () => {
       const w = stage.clientWidth;
-      m.R = w < 600 ? w * 0.36 : Math.min(w * 0.36, 540);
-      const cw = Math.round(Math.min(Math.max(m.R * 0.3, 80), 170));
-      const ch = Math.round(cw * 1.42);
+      m.R = w < 600 ? w * 0.4 : Math.min(w * 0.36, 520);
+      const cw = Math.round(Math.min(Math.max(m.R * 0.4, 110), 230));
+      const ch = Math.round(cw / 1.5);
       ring.querySelectorAll('.wr-card').forEach((el, i) => {
         Object.assign(el.style, {width: `${cw}px`, height: `${ch}px`, left: `${-cw / 2}px`, top: `${-ch / 2}px`});
         el.style.transform = `rotateY(${(i * 360) / cards.length}deg) translateZ(${m.R}px) rotateY(${SLOT}deg)`;
@@ -207,7 +204,7 @@ export function WorkRing() {
       fill: 'forwards',
     }).finished;
     const r = lift.getBoundingClientRect();
-    const start = box(r.left, r.top, Math.max(r.width, r.height / 1.5), r.height);
+    const start = box(r.left, r.top, Math.max(r.width, r.height * 1.5), r.height);
     const veil = document.createElement('div');
     veil.className = 'wr-veil';
     const fly = document.createElement('div');
@@ -217,8 +214,8 @@ export function WorkRing() {
     document.body.append(veil, fly);
     lift.style.visibility = 'hidden';
     const inner = fly.firstChild;
-    const H = Math.min(window.innerHeight * 0.66, 560);
-    const W = (H * 2) / 3;
+    const W = Math.min(window.innerWidth * 0.5, 640);
+    const H = W / 1.5;
     const mid = box((window.innerWidth - W) / 2, (window.innerHeight - H) / 2, W, H);
     veil.animate([{opacity: 0}, {opacity: 1}], {duration: 520, fill: 'forwards'});
     inner.animate(
@@ -316,10 +313,9 @@ export function WorkRing() {
         >
           {cards.map((card, i) => (
             <button
-              key={`${card.project.id}-${card.n}-${card.lap}`}
+              key={`${card.project.id}-${card.n}`}
               type="button"
               data-i={i}
-              tabIndex={card.lap ? -1 : undefined}
               className={`wr-card${
                 category === 'All' ? '' : card.project.tags?.includes(category) ? ' is-in' : ' is-out'
               }`}
@@ -332,10 +328,10 @@ export function WorkRing() {
               <span className="wr-hit" />
               <span className="wr-lift">
                 <span className="wr-face">
-                  <img src={cardSrc(card.project, card.n)} alt="" loading="lazy" width="400" height="600" />
+                  <img src={cardSrc(card.project, card.n)} alt="" loading="lazy" width="600" height="400" />
                 </span>
                 <span className="wr-face wr-back">
-                  <img src={cardSrc(card.project, card.n)} alt="" loading="lazy" width="400" height="600" />
+                  <img src={cardSrc(card.project, card.n)} alt="" loading="lazy" width="600" height="400" />
                 </span>
               </span>
             </button>
@@ -344,7 +340,7 @@ export function WorkRing() {
         <div className={`wr-peek${peek ? ' is-shown' : ''}`} aria-hidden="true">
           {peek && (
             <>
-              <img src={pageSrc(peek, 1)} alt="" width="1280" height="720" />
+              <img src={cardSrc(peek, 1)} alt="" width="600" height="400" />
               <p>
                 {peek.name}
                 <small>{peek.category}</small>

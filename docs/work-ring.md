@@ -15,7 +15,7 @@ The spinning Rolodex of project cards right under the "Voice receptionists, chat
 ## Add a Project
 
 1. Make a folder: `public/assets/blue-dot/work/<folder>/`.
-2. Add the cards as `card-1.webp`, `card-2.webp` and so on. Portrait, 400 x 600. One subject on a flat brand color, no cut-off text.
+2. Add 6 cards as `card-1.webp` to `card-6.webp`. Landscape, 600 x 400. One subject on a flat brand color, no cut-off text. `card-1` is also the poster in the hover preview, so make it the brand's best single image.
 3. Add the case study pages as `page-1.webp`, `page-2.webp` and so on, 1280 x 720. `page-1` is the hero the card flips into.
 4. In `src/site/portfolio.js`, copy a project block and change it:
    - `id`: short, lowercase, with dashes (`queen-of-comfy`)
