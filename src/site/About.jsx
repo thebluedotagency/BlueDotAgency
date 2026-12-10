@@ -64,6 +64,16 @@ export function About() {
         <p>{a.dream}</p>
         <Button href={bookingUrl}>Book a Call</Button>
       </section>
+      <section className="ab-why bd-wrap" aria-labelledby="ab-why-title">
+        <h2 id="ab-why-title">{a.whyTitle}</h2>
+        {a.why.map((t) => (
+          <p key={t}>{t}</p>
+        ))}
+        <p className="ab-why-close">{a.whyClose}</p>
+        <a className="ab-why-link" href={a.whyLink.href} target="_blank" rel="noreferrer">
+          {a.whyLink.label} ↗
+        </a>
+      </section>
     </>
   );
 }
