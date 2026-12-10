@@ -171,11 +171,17 @@ export const aboutPage = {
   moat: 'Blue Dot is your digital moat around your business.',
   whyTitle: 'Why the Name Blue Dot',
   why: [
-    'We are all on one planet. Looking at how fragile it is fills us with a sense of wonder at the opportunity in front of us.',
-    'In a world of broken dreams and promises, we are committed to standing shoulder to shoulder with our clients, our partners and our employees.',
+    'When was the last time you looked around you and felt a sense of wonder?',
+    'Blue Dot was born from this reverie of life. Before there was the concept of business or money, there was the planet.',
+    'Watch the video below to see how fragile it all is.',
+  ],
+  whyVideo: {id: 'wupToqz1e2g', title: 'Pale Blue Dot by Carl Sagan'},
+  whyAfter: [
+    'We are believers in hope, and we believe in building a future that fosters the best of humankind.',
+    'If you’re here reading this, we know you’ve likely been burned in business and in life. Us too.',
+    'So in a world of broken dreams and promises, we are committed to standing shoulder to shoulder with our clients, our partners and our employees.',
   ],
   whyClose: 'We are one blue dot.',
-  whyLink: {label: 'Watch Carl Sagan’s Pale Blue Dot', href: 'https://www.youtube.com/watch?v=wupToqz1e2g'},
   dream:
     'Our dream is to build an empire that supports ethical AI adoption and growth, and to grow a community of future-minded juggernaut brands.',
 };
