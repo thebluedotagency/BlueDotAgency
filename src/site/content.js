@@ -176,11 +176,7 @@ export const aboutPage = {
     'Watch the video below to see how fragile it all is.',
   ],
   whyVideo: {id: 'wupToqz1e2g', title: 'Pale Blue Dot by Carl Sagan'},
-  whyAfter: [
-    'We are believers in hope, and we believe in building a future that fosters the best of humankind.',
-    'If you’re here reading this, we know you’ve likely been burned in business and in life. Us too.',
-    'So in a world of broken dreams and promises, we are committed to standing shoulder to shoulder with our clients, our partners and our employees.',
-  ],
+  whyAfter: ['We are believers in hope, and we believe in building a future that fosters the best of humankind.'],
   whyClose: 'We are one blue dot.',
   dream:
     'Our dream is to build an empire that supports ethical AI adoption and growth, and to grow a community of future-minded juggernaut brands.',
