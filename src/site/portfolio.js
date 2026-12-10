@@ -210,6 +210,7 @@ export const portfolio = [
       'An owl and a rabbit pass a glowing gem between them as emails, phones and paperwork get handled, and it lands on the Blue Dot mark: Business Brain Builders.',
     ],
     pages: 6,
+    video: true,
     cards: ['logo', 'photo', 'icon'],
   },
 ];
