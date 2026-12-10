@@ -1,4 +1,5 @@
 import {bookingUrl, email} from './content.js';
+import {About} from './About.jsx';
 import {Button, Shell} from './Layout.jsx';
 import {Home} from './Home.jsx';
 
@@ -36,5 +37,9 @@ function NotFound() {
 }
 
 export function Site({path}) {
-  return <Shell>{path === '/' ? <Home /> : path === '/contact' ? <Contact /> : <NotFound />}</Shell>;
+  return (
+    <Shell>
+      {path === '/' ? <Home /> : path === '/contact' ? <Contact /> : path === '/about' ? <About /> : <NotFound />}
+    </Shell>
+  );
 }
