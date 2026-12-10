@@ -54,7 +54,7 @@ function Nav() {
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [open]);
-  const [left, right] = [navLinks.slice(0, 2), navLinks.slice(2)];
+  const [left, right] = [navLinks.slice(0, 3), navLinks.slice(3)];
   const link = ([label, href]) => (
     <a key={label} href={href} onClick={() => setOpen(false)}>
       {label}

@@ -237,7 +237,7 @@ summary:focus-visible {
 }
 .bd-notch:hover .bd-notch-links,
 .bd-notch:focus-within .bd-notch-links {
-  max-width: 200px;
+  max-width: 320px;
   opacity: 1;
 }
 .bd-mobile-bar,
