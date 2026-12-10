@@ -166,7 +166,7 @@
   right: max(5vw, 16px);
   bottom: 16px;
   z-index: 3;
-  width: min(260px, 40vw);
+  width: min(300px, 40vw);
   opacity: 0;
   transform: translateY(8px);
   transition:
@@ -182,7 +182,7 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: 6px;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);

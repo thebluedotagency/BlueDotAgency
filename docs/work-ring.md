@@ -4,20 +4,21 @@ The spinning Rolodex of project cards right under the "Voice receptionists, chat
 
 ## Files
 
-| File                                    | What it holds                                                |
-| --------------------------------------- | ------------------------------------------------------------ |
-| `src/site/portfolio.js`                 | Every project: words, card list, page count, `hidden` switch |
-| `public/assets/blue-dot/work/<folder>/` | `card-N.webp` (400 x 600) and `page-N.webp` (1280 x 720)     |
-| `src/site/WorkRing.jsx`                 | The ring, the open animation and the case study dialog       |
-| `src/site/work-ring.css`                | Its styles (uses the site tokens in `src/styles.css`)        |
-| `src/lib/ring-order.js`                 | Orders cards so no project or card type sits next to itself  |
+| File                                    | What it holds                                                           |
+| --------------------------------------- | ----------------------------------------------------------------------- |
+| `src/site/portfolio.js`                 | Every project: words, card list, page count, `hidden` switch            |
+| `public/assets/blue-dot/work/<folder>/` | `card-N.webp` (600 x 400), `page-N.webp` and `poster.webp` (1280 x 720) |
+| `src/site/WorkRing.jsx`                 | The ring, the open animation and the case study dialog                  |
+| `src/site/work-ring.css`                | Its styles (uses the site tokens in `src/styles.css`)                   |
+| `src/lib/ring-order.js`                 | Orders cards so no project or card type sits next to itself             |
 
 ## Add a Project
 
 1. Make a folder: `public/assets/blue-dot/work/<folder>/`.
-2. Add 6 cards as `card-1.webp` to `card-6.webp`. Landscape, 600 x 400. One subject on a flat brand color, no cut-off text. `card-1` is also the poster in the hover preview, so make it the brand's best single image.
+2. Add 6 cards as `card-1.webp` to `card-6.webp`. Landscape, 600 x 400. One subject on a flat brand color, no cut-off text.
 3. Add the case study pages as `page-1.webp`, `page-2.webp` and so on, 1280 x 720. `page-1` is the hero the card flips into.
-4. In `src/site/portfolio.js`, copy a project block and change it:
+4. Add `poster.webp`, 1280 x 720. It shows in the lower right corner on hover. A cover-style poster of the brand: big name type behind the subject, no "brand book" text.
+5. In `src/site/portfolio.js`, copy a project block and change it:
    - `id`: short, lowercase, with dashes (`queen-of-comfy`)
    - `folder`: the folder name from step 1
    - `name`, `client`, `year`, `category`, `made`: the facts list on the case study
@@ -25,7 +26,7 @@ The spinning Rolodex of project cards right under the "Voice receptionists, chat
    - `pages`: how many page files there are
    - `tags`: which category buttons it shows under (`Websites`, `Brand Books`, `Apps`, `Commercials`, `Passion Projects`)
    - `cards`: one kind per card file, in order (`logo`, `icon`, `photo`, `type`, `palette`, `aa`, `cards`, `app`, `tee`, `book`, `icons`)
-5. Push. The ring re-orders itself.
+6. Push. The ring re-orders itself.
 
 ## Update a Project
 

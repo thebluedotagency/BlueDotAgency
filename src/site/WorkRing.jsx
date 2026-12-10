@@ -1,6 +1,6 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {arrangeCards} from '../lib/ring-order.js';
-import {cardSrc, categories, pageSrc, portfolio} from './portfolio.js';
+import {cardSrc, categories, pageSrc, portfolio, posterSrc} from './portfolio.js';
 import './work-ring.css';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -340,7 +340,7 @@ export function WorkRing() {
         <div className={`wr-peek${peek ? ' is-shown' : ''}`} aria-hidden="true">
           {peek && (
             <>
-              <img src={cardSrc(peek, 1)} alt="" width="600" height="400" />
+              <img src={posterSrc(peek)} alt="" width="1280" height="720" />
               <p>
                 {peek.name}
                 <small>{peek.category}</small>

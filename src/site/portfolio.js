@@ -90,3 +90,4 @@ export const portfolio = [
 
 export const cardSrc = (project, n) => `${base(project.folder)}/card-${n}.webp`;
 export const pageSrc = (project, n) => `${base(project.folder)}/page-${n}.webp`;
+export const posterSrc = (project) => `${base(project.folder)}/poster.webp`;
