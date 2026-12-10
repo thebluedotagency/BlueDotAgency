@@ -1,6 +1,6 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {arrangeCards} from '../lib/ring-order.js';
-import {cardSrc, categories, pageSrc, portfolio, posterSrc, videoSrc} from './portfolio.js';
+import {cardSrc, categories, pageSrc, portfolio, posterSrc, sceneSrc, videoSrc} from './portfolio.js';
 import './work-ring.css';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -58,7 +58,17 @@ function CaseStudy({project, onClose, heroRef}) {
             <dd>{project.made}</dd>
           </dl>
         </div>
-        <div className="wr-pages">
+        <div className={project.scenes ? 'wr-pages wr-scenes' : 'wr-pages'}>
+          {Array.from({length: project.scenes || 0}, (_, n) => (
+            <img
+              key={`s${n}`}
+              src={sceneSrc(project, n + 1)}
+              alt={`${project.name}, scene ${n + 1}`}
+              loading="lazy"
+              width="338"
+              height="600"
+            />
+          ))}
           {project.video && (
             <video
               src={videoSrc(project)}

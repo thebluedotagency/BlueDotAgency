@@ -386,3 +386,12 @@
     gap: 24px;
   }
 }
+.wr-scenes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.wr-scenes img {
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+}

@@ -8,6 +8,7 @@
 //   2. Copy one project block below, change the words, and set `cards` and `pages`.
 // To update a project: edit its words here, or replace an image file with the same name.
 // To hide a project without deleting it: set `hidden: true`.
+// `scenes: N` shows scene-1.webp to scene-N.webp (vertical, 9:16) in a 3 column grid instead of pages.
 // `video: true` plays film.mp4 from the project folder as the first block on the case study.
 // `tags` puts a project under the category buttons at the top right of the ring.
 // A category only shows once at least one visible project has it.
@@ -153,12 +154,13 @@ export const portfolio = [
     year: '2026',
     category: 'Made in Higgsfield',
     tags: ['AI Video'],
-    made: 'AI short film, made in Higgsfield',
+    made: 'AI short film, 21 scenes, made in Higgsfield',
     text: [
-      'A short dance film made with AI video in Higgsfield.',
-      'A dancer waits in the wings, rehearses with her partner in the studio, tapes her feet and takes the stage.',
+      'A woman’s journey to becoming a dancer. The story captures her first moment hearing the music, training through injury and falling in love.',
+      'This unfinished chronicle is looking for an SFX designer to bring it to life.',
     ],
-    pages: 6,
+    pages: 1,
+    scenes: 21,
     cards: ['photo', 'photo', 'photo'],
   },
   {
@@ -181,4 +183,5 @@ export const portfolio = [
 export const cardSrc = (project, n) => `${base(project.folder)}/card-${n}.webp`;
 export const pageSrc = (project, n) => `${base(project.folder)}/page-${n}.webp`;
 export const posterSrc = (project) => `${base(project.folder)}/poster.webp`;
+export const sceneSrc = (project, n) => `${base(project.folder)}/scene-${n}.webp`;
 export const videoSrc = (project) => `${base(project.folder)}/film.mp4`;
