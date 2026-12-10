@@ -168,7 +168,7 @@ export const aboutPage = {
     'There is a massive wave of new technology coming, and we are building with urgency to teach people how to get ready for it.',
   ],
   moat: 'Blue Dot is your digital moat around your business.',
-  whyTitle: 'Why Blue Dot',
+  whyTitle: 'Why the Name Blue Dot',
   why: [
     'We are all on one planet. Looking at how fragile it is fills us with a sense of wonder at the opportunity in front of us.',
     'In a world of broken dreams and promises, we are committed to standing shoulder to shoulder with our clients, our partners and our employees.',
