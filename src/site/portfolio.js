@@ -9,6 +9,7 @@
 // To update a project: edit its words here, or replace an image file with the same name.
 // To hide a project without deleting it: set `hidden: true`.
 // `scenes: N` shows scene-1.webp to scene-N.webp (vertical, 9:16) in a 3 column grid instead of pages.
+// `verticalVideo: true` shows a 9:16 film narrower and centered.
 // `video: true` plays film.mp4 from the project folder as the first block on the case study.
 // `tags` puts a project under the category buttons at the top right of the ring.
 // A category only shows once at least one visible project has it.
@@ -161,6 +162,39 @@ export const portfolio = [
     ],
     pages: 1,
     scenes: 21,
+    cards: ['photo', 'photo', 'photo'],
+  },
+  {
+    id: 'doorway',
+    folder: 'portal',
+    name: 'Doorway',
+    year: '2026',
+    category: 'AI Video Effect',
+    tags: ['AI Video'],
+    made: 'AI video effect from real footage, made in Higgsfield',
+    text: [
+      'Real footage of a hallway door, turned into a doorway to another world.',
+      'The original house video is the reference, so the hallway, the door and the walk stay real until the door opens onto a valley folding into the sky.',
+    ],
+    pages: 1,
+    video: true,
+    cards: ['photo', 'photo', 'photo'],
+  },
+  {
+    id: 'eyes-in',
+    folder: 'eyesin',
+    name: 'Eyes In',
+    year: '2026',
+    category: 'AI Video Effect',
+    tags: ['AI Video'],
+    made: 'AI video effect from a selfie video, made in Higgsfield',
+    text: [
+      'A selfie video that dives into the eye.',
+      'The camera pushes from the face to the eye to the iris in one move, a scroll-stopping open for a vertical video.',
+    ],
+    pages: 1,
+    video: true,
+    verticalVideo: true,
     cards: ['photo', 'photo', 'photo'],
   },
   {

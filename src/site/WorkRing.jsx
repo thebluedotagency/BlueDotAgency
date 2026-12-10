@@ -71,8 +71,9 @@ function CaseStudy({project, onClose, heroRef}) {
           ))}
           {project.video && (
             <video
+              className={project.verticalVideo ? 'wr-vv' : undefined}
               src={videoSrc(project)}
-              poster={posterSrc(project)}
+              poster={project.verticalVideo ? undefined : posterSrc(project)}
               controls
               playsInline
               preload="metadata"
